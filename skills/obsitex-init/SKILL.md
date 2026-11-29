@@ -2777,7 +2777,9 @@ Projektordner      ← Obsidian opens this (vault)
   without teaching vaults to someone who may not need the concept at all. The assistant
   handles it if they ever ask.
 - Next steps: open the project folder in Obsidian as a vault, fill in
-  the chapters top-down, replace `refs.bib` with their own export (e.g. from Zotero), then
+  the chapters top-down, fill `refs.bib` with their sources (by asking the assistant, or from
+  Zotero: if they use Zotero, they tell the assistant, which explains the export; step by step:
+  https://www.obsitex.com/blog/zotero-obsidian-thesis/), then
   run Obsitex — sign in, **pick the manuscript** (`Manuscript` / `10 Manuscript`; with the
   opt-out, the project folder itself), Convert, and export (Overleaf / download).
 - **Switching the add-ons on** (Flexplorer in variant A, Folder notes whenever it was

@@ -123,13 +123,63 @@ must be a space between the prenote and the `@`**.
 gives a DOI. Read the `.bib` the vault embeds and find the entry by author and year, by title or
 by DOI. Use its key. Not there: with a full reference or a DOI, add the entry first ("Adding
 sources" below, a DOI is looked up) and say so; with only author and year, ask for the full
-reference. **Never invent a key or an entry.**
+reference. **Never invent a key or an entry.** If Zotero writes the `.bib`, add nothing: see
+"Who writes the `.bib`" below.
+
+## Who writes the `.bib`: three ways
+
+| Way | Who writes the `.bib` | Who writes the citations |
+|---|---|---|
+| A. No reference manager | the user, or you (cards "Add sources to the bibliography", "Cite a source") | you or the user |
+| B. Zotero with Better BibTeX, *Keep updated* | Zotero, after every change there | you or the user, by key |
+| C. As B, plus the Obsidian plugin Zotero Integration | Zotero | mostly the user, from Zotero's citation window |
+
+**How you know.** The note that embeds the `.bib` says so in its `remark` block, with this line:
+
+```
+refs.bib is written by Zotero (Better BibTeX, Keep updated). Do not edit it; add and correct sources in Zotero.
+```
+
+No such line: before you first write into the `.bib`, ask once whether Zotero writes this file.
+The file cannot tell you, Better BibTeX writes no header. Yes: add the line to that `remark`
+block and follow B. No: add nothing and follow A.
+
+**Under B and C, never write an entry into the `.bib`.** With *Keep updated*, Zotero rewrites the
+whole file after every change, and an entry you added is gone without a message (measured
+29.11.2026: an entry appended by hand vanished at the next edit in Zotero). Its citation then
+prints as `[key]`.
+
+- A missing source: "Add it in Zotero, it lands in refs.bib by itself. Then I cite it." The card
+  "Add sources to the bibliography" stores nothing then; say the same for each source.
+- A wrong year, author or title: say to fix it in Zotero, in the entry itself. Not in the file.
+- The keys are Zotero's (`lecunDeepLearning2015`). Take them from the file, never shorten them.
+
+**Switching to Zotero later.** The user says they now use Zotero: add the line, and explain the
+export. In Zotero, right-click My Library, Export Library; as the format **Better BibLaTeX**, not
+the plain "BibLaTeX" further down the list; tick **Keep updated**; save over the `refs.bib` the
+vault embeds. Then check every key the text cites against the new file, and offer to replace
+old keys by the new ones.
+
+**Under C, citations come from the plugin.** Its Citation Format must be "Pandoc" with "Include
+Brackets" on; without the brackets, Obsitex does not see a citation. What it writes (measured
+29.11.2026, Zotero Integration 3.2.1):
+
+- `[@key]`, and two sources picked at once as `[@a][@b]`. Both convert fine ("[2][1]"). But
+  Obsidian reads `[@a][@b]` as a Markdown link: once the cursor leaves the line, it shows only
+  the first source, and the user thinks the second is lost. Offer a space between them,
+  `[@a] [@b]`: Obsidian then shows both, the PDF prints "[2] [1]" (measured 29.11.2026).
+- A page as `[@key, {p. 484}]`. It works, but keeps "p." in every language. In a German
+  document, offer the bare number, `[@key, 484]`, so that "S. 484" prints.
+
+Name the plugin only when asked for a faster way to pick citations. Say that it is hardly
+maintained (last release August 2024).
 
 ## Adding sources
 
 The card "Add sources to the bibliography" pastes one or more references, in any form: APA, a
 library entry, a BibTeX entry, a reading list, or only DOIs. It only stores them. **Cite nothing**; the
-card "Cite a source" does that.
+card "Cite a source" does that. **First check who writes the `.bib`** (section above). Under
+Zotero, write nothing and say so for each source.
 
 - Write each source as an entry into the `.bib` the vault embeds (`![[refs.bib]]`), with the
   type that fits (`@book`, `@article`, `@incollection`, `@online`, …).
@@ -166,10 +216,13 @@ card "Cite a source" does that.
 
 ## Traps
 
-- **Citation keys must exist in the `.bib`.** A key that is not there prints as a question
-  mark in the PDF. **Never invent keys** — read `refs.bib` first, or ask the user.
-- **Several sources in one bracket (`[@a; @b]`) are not supported.** Way out: raw LaTeX in
-  backticks — `` `\cite{a,b}` ``.
+- **Citation keys must exist in the `.bib`.** A key that is not there prints as the key itself
+  in brackets, `[knuth1984]` (measured 29.11.2026, `numeric-comp`; biber reports "I didn't find a
+  database entry"). **Never invent keys.** Read `refs.bib` first, or ask the user.
+- **Several sources in one bracket (`[@a; @b]`) are not supported.** The PDF prints
+  "[a; @b]", without a warning (measured 29.11.2026). Way out: one bracket per source with
+  a space between, `[@a] [@b]` (prints "[2] [1]" under `numeric-comp`), or raw LaTeX in backticks,
+  `` `\cite{a,b}` ``.
 - **A bracket containing `@` without a space before it is not a citation** — `[name@firm.ch]`
   stays ordinary text. Useful to know, but also a reason to write email addresses outside
   brackets.
