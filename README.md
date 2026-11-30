@@ -64,10 +64,11 @@ receives updates.
 
 **Start:** `/obsitex-init` in the folder where the vault should be created.
 
-**Installed as a Claude Code plugin instead?** This repository also carries a plugin manifest
-(`.claude-plugin/plugin.json`). If you install the skills as a plugin, the command carries a
-prefix: `/obsitex:obsitex-init`. Use one way only, the folders or the plugin. Otherwise the
-skills exist twice.
+**Installed as a Claude Code plugin instead?** The folder `claude-directory/` holds the form of
+these skills for Anthropic's plugin directory. There the command carries a prefix:
+`/obsitex:obsitex-init`. That form installs no Obsidian plugins itself; it shows you where to
+install them in Obsidian. Use one way only, the folders or the plugin. Otherwise the skills
+exist twice.
 
 ### Codex and OpenCode
 

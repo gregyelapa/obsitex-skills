@@ -1,12 +1,18 @@
 {
   "name": "obsitex",
   "description": "Set up and write a thesis or paper as an Obsidian vault that Obsitex converts to LaTeX and PDF.",
-  "version": "1.95.5",
+  "version": "1.96.0",
   "author": {
     "name": "Gregor Masshardt"
   },
   "homepage": "https://www.obsitex.com/?ref=claude-directory",
   "repository": "https://github.com/gregyelapa/obsitex-skills",
   "license": "MIT",
-  "keywords": ["obsidian", "latex", "pdf", "thesis", "academic-writing"]
+  "keywords": [
+    "obsidian",
+    "latex",
+    "pdf",
+    "thesis",
+    "academic-writing"
+  ]
 }
