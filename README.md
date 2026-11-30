@@ -2,10 +2,10 @@
 
 ![A note in Obsidian on the left, and the typeset PDF page Obsitex makes of it on the right](.github/readme-banner.png)
 
-**[Obsitex](https://www.obsitex.com)** is a web app that turns your Obsidian notes into a
+**[Obsitex](https://www.obsitex.com/?ref=github-readme)** is a web app that turns your Obsidian notes into a
 professionally typeset PDF, with numbered chapters, figures, citations and a table of contents.
 
-[Open the app](https://www.obsitex.com) · [See a sample thesis (PDF)](https://www.obsitex.com/sample/sample-thesis.pdf) · [Free template, no AI needed](https://www.obsitex.com/?start=templates)
+[Open the app](https://www.obsitex.com/?ref=github-readme) · [See a sample thesis (PDF)](https://www.obsitex.com/sample/sample-thesis.pdf) · [Free template, no AI needed](https://www.obsitex.com/?start=templates&ref=github-readme)
 
 These are two **Agent Skills** for an AI coding tool such as Claude Code, Codex or OpenCode.
 They set up your thesis or paper as an Obsidian vault and stay with you while you write it, so
@@ -31,7 +31,7 @@ understands, which is not always the Markdown Obsidian renders.
   **Codex** reads the same skill folders but has not been tested yet. The setup interview works
   the same in every tool: each question comes as a chat message with its explanation and
   sketches, and you answer with a letter.
-- **Obsidian** for writing, and the **[Obsitex web app](https://www.obsitex.com)** for turning
+- **Obsidian** for writing, and the **[Obsitex web app](https://www.obsitex.com/?ref=github-readme)** for turning
   the vault into a PDF.
 - **Flexplorer**, an Obsidian plugin that controls file order, is recommended. `obsitex-init`
   installs a pinned copy into your vault for you. You never have to fetch it yourself.
