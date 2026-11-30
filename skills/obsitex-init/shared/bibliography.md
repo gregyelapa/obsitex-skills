@@ -168,8 +168,14 @@ Brackets" on; without the brackets, Obsitex does not see a citation. What it wri
   Obsidian reads `[@a][@b]` as a Markdown link: once the cursor leaves the line, it shows only
   the first source, and the user thinks the second is lost. Offer a space between them,
   `[@a] [@b]`: Obsidian then shows both, the PDF prints "[2] [1]" (measured 29.11.2026).
-- A page as `[@key, {p. 484}]`. It works, but keeps "p." in every language. In a German
-  document, offer the bare number, `[@key, 484]`, so that "S. 484" prints.
+- A page as `[@key, {p. 484}]`. It works, but keeps "p." in every language: a German document
+  prints "[2, p. 233-255]", and the range keeps its short hyphen (measured 30.11.2026). In a
+  German document, offer to delete only `p. `; the braces may stay: `{277-288}` prints
+  "[2, S. 277–288]" (measured 30.11.2026). The bare number, `[@key, 484]`, does the same.
+- **Zotero in German does not help** (measured 30.11.2026), and there is no setting for it.
+  Better BibTeX writes the label, in English, fixed in its code; the Obsidian plugin passes it
+  on unchanged. When a German user asks, say so, and suggest typing the page into the note after
+  inserting the citation, instead of in Zotero's window.
 
 Name the plugin only when asked for a faster way to pick citations. Say that it is hardly
 maintained (last release August 2024).
