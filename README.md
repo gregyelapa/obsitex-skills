@@ -144,6 +144,20 @@ skills/
 - **Project folder:** the whole workspace. `.obsidian` lives here.
 - **Manuscript:** the subfolder Obsitex turns into the document.
 
+## Privacy, support and security
+
+The skills read and write files only in the folder where you start them. They contact the
+internet in two cases, and nothing from your notes leaves your computer in either:
+
+- **Folder notes** (see Requirements), only if you say yes to it during setup: three files of a
+  pinned version from its author's release page, checked against their SHA256 checksums.
+- **A DOI you ask to cite:** `obsitex-assistant` asks doi.org for the BibTeX entry of that DOI,
+  so the reference comes from the publisher's data and not from the AI's memory. Only the DOI
+  is sent.
+
+Questions and bugs: [open an issue](https://github.com/gregyelapa/obsitex-skills/issues) or
+write to support@obsitex.com. Please report security problems by email, not in a public issue.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
