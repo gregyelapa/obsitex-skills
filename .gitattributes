@@ -7,6 +7,7 @@
 /shared export-ignore
 # notes about the skills that the skills never read (history, stored variants)
 /maintainer export-ignore
-# plugin manifest: holds the version for tools/sync-shared.mjs and runs the maintainer's own
-# plugin install; not published since 19.10.2026, users read skills/<skill>/VERSION instead
-/.claude-plugin export-ignore
+# marketplace.json runs the maintainer's own plugin install and stays private.
+# plugin.json is public again since 30.11.2026: Anthropic's plugin directory needs it.
+# (19.10.2026 to 30.11.2026 the whole .claude-plugin folder was kept out.)
+/.claude-plugin/marketplace.json export-ignore

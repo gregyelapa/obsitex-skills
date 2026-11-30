@@ -58,11 +58,16 @@ Code chat:
 Install the Obsitex skills for Claude Code. No git is needed. Download https://github.com/gregyelapa/obsitex-skills/archive/refs/heads/main.zip, unpack it, and copy the folders skills/obsitex-init and skills/obsitex-assistant into ~/.claude/skills/, replacing older copies. If claude plugin list shows an Obsitex plugin, remove it first with claude plugin uninstall obsitex@obsitex and claude plugin marketplace remove obsitex. If no download tool works, tell me how to do it by hand. At the end, show the contents of ~/.claude/skills/obsitex-init/VERSION. Then tell me to restart Claude Code before I use the skills.
 ```
 
-**If you installed Obsitex as a Claude Code plugin before** (up to version 1.66): the message
-removes the old plugin first, so the skills do not exist twice. The plugin needed git, and it
-no longer receives updates.
+**If you installed the old Obsitex plugin before** (up to version 1.66): the message removes
+it first, so the skills do not exist twice. That old plugin needed git, and it no longer
+receives updates.
 
 **Start:** `/obsitex-init` in the folder where the vault should be created.
+
+**Installed as a Claude Code plugin instead?** This repository also carries a plugin manifest
+(`.claude-plugin/plugin.json`). If you install the skills as a plugin, the command carries a
+prefix: `/obsitex:obsitex-init`. Use one way only, the folders or the plugin. Otherwise the
+skills exist twice.
 
 ### Codex and OpenCode
 
