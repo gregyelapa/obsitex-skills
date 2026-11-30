@@ -25,7 +25,7 @@ document and PDF. This skill lays down everything the converter needs — docume
 **The run, in this order.** Each step links the section that holds it.
 
 1. [[#Before you start]] — read `shared/obsitex-conventions.md`, settle the project folder,
-   read `VERSION`.
+   read `VERSION.txt`.
 2. [[#Open with this]] — the greeting: version, the two terms, the folder sketch.
 3. [[#Interview — twelve questions, each with its intro]] — twelve questions in fixed order,
    each one intro text first. Questions 1 and 2 share one dialog; from question 3 on, the
@@ -319,7 +319,7 @@ are fine. This applies to what you say, never to what the user has written.
    **This form of the skill never writes plugin code.** It neither copies nor downloads a
    plugin. The user installs Flexplorer and Folder notes in Obsidian's own community plugin
    browser, and you guide them there ("Switching the add-ons on" below).
-5. Read the file `VERSION` next to this `SKILL.md`. It holds one line, the installed version
+5. Read the file `VERSION.txt` next to this `SKILL.md`. It holds one line, the installed version
    (for example `1.69.0`). The greeting names it, so the user sees at a glance which version
    runs. Skills have no version command of their own, and in testing this question came up
    again and again. If the file is missing, write `unknown` instead of guessing.
@@ -336,7 +336,7 @@ and dialog"), and only then the dialog.
 
 Six things to adapt, then send it as one message:
 
-- **The version line under the heading** carries the number from `VERSION` (see "Before you
+- **The version line under the heading** carries the number from `VERSION.txt` (see "Before you
   start"), exactly as it stands in the file. Never leave the placeholder, never round it.
 - **The address `www.obsitex.com` is translated into nothing and dropped from nothing.** It is
   the one place the user is told where the app actually lives, and someone who reads the

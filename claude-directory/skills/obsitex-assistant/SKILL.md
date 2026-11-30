@@ -263,7 +263,7 @@ Two add-ons come up in this project and they are different things — always nam
 environment: the **Flexplorer** plugin **in Obsidian** (file order) and the **Obsitex**
 skills **in your AI tool** (this skill). Never say just "the plugin".
 
-**When the user asks which version runs** (often for support), read the file `VERSION` next to
+**When the user asks which version runs** (often for support), read the file `VERSION.txt` next to
 this `SKILL.md` and name the number exactly as it stands. Never guess it, and never read it
 from anywhere else. If the file is missing, say so.
 
