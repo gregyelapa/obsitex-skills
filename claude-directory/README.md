@@ -37,11 +37,43 @@ understands, which is not always the Markdown Obsidian renders.
 
 ## Privacy, support and security
 
-The skills read and write files only in the folder where you start them. They run no programs
-of their own and install no code. They contact the internet in one case only: when you ask
-`obsitex-assistant` to cite a DOI, it asks doi.org for the BibTeX entry of that DOI, so the
-reference comes from the publisher's data and not from the AI's memory. Only the DOI is sent.
-Nothing from your notes leaves your computer.
+The skills are instructions for your AI tool. They contain no program code, install nothing,
+and use no passwords, keys or accounts. Here is everything they make your AI tool touch.
+
+**On your computer**
+
+- **Your project folder.** `obsitex-init` creates the vault there. Inside its `.obsidian`
+  folder it writes two small files: the starting file order for Flexplorer
+  (`plugins/flexplorer/data.json`) and the list of add-ons to switch on
+  (`community-plugins.json`). It writes no other Obsidian settings and no plugin code.
+  `obsitex-assistant` reads and edits the notes, the settings note and the bibliography file
+  of that vault. It reads the vault's attachment setting (`.obsidian/app.json`) and keeps
+  Flexplorer's file order up to date when a note is added, moved or renamed. Only if you ask
+  it to move the project into another vault of yours does it write in that vault too.
+- **Whether Obsidian is running.** Before it changes the file order or reads the cursor, the
+  assistant checks the list of running programs for Obsidian, because Obsidian then updates
+  the order by itself.
+- **The cursor in Obsidian**, only when you point at a spot ("here", "at my cursor", "the
+  text I selected"). The assistant uses Obsidian's own command line (`obsidian eval`), which runs a short piece of JavaScript inside
+  your open Obsidian. That piece checks the vault path, reads where the cursor stands in the
+  open note, and inserts the new text there. The new text goes through a temporary file in
+  your session's scratch folder or the system temp folder, which is deleted afterwards.
+  Obsidian's command line is off until you switch it on. Without it, the assistant asks you
+  where the text should go.
+- **The cursor in VS Code**, only with the extension Obsitex for VS Code. That extension
+  writes the cursor position to `~/.obsitex/cursor.json`, and the assistant reads this one
+  file. Nothing else in your home folder.
+
+**Leaving your computer**
+
+- **Your AI tool.** The notes the assistant reads and writes are part of your conversation
+  with it, as with any skill, and are handled under your AI provider's terms. The skills send
+  nothing anywhere else on their own.
+- **doi.org**, only when you ask to cite a DOI. The assistant asks doi.org for the BibTeX
+  entry of that DOI, so the reference comes from the publisher's data and not from the AI's
+  memory. Only the DOI is sent.
+
+You install the two recommended Obsidian plugins yourself, in Obsidian, from their authors.
 
 Questions and bugs: [open an issue](https://github.com/gregyelapa/obsitex-skills/issues) or
 write to support@obsitex.com. Please report security problems by email, not in a public issue.
