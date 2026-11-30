@@ -196,12 +196,9 @@ Zotero, write nothing and say so for each source.
   a publisher or a DOI from memory. **A DOI is the exception** (next point).
 - **A DOI: look it up.** When a reference carries a DOI (`10.…`, also as `https://doi.org/…`),
   or is only a DOI, ask doi.org for the entry. The data then comes from the agency that issued
-  the DOI, not from memory (measured 25.10.2026):
-
-  ```
-  curl -sL -H "Accept: application/x-bibtex" https://doi.org/10.1038/nature14539
-  Invoke-RestMethod -Uri https://doi.org/10.1038/nature14539 -Headers @{Accept = "application/x-bibtex"}
-  ```
+  the DOI, not from memory (measured 25.10.2026): request `https://doi.org/<the DOI>` with
+  the header `Accept: application/x-bibtex`, for example
+  `https://doi.org/10.1038/nature14539`.
 
   The answer is a BibTeX entry. Take its fields, then fit it to the vault: the key in the
   vault's pattern (`LeCun_2015` → `lecun2015`), page ranges with two hyphens (`436–444` →

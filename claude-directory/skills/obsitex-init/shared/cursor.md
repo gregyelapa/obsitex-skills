@@ -142,8 +142,8 @@ describes for heredocs. Instead:
 
 1. **Write the text into a file** with the Write tool, **at an absolute path outside the
    vault**: the scratchpad directory if your session names one, otherwise the system temp
-   folder (`$env:TEMP` in PowerShell, `$TEMP` in Bash, typically
-   `C:\Users\<name>\AppData\Local\Temp`). **Never a bare file name.** In a session inside
+   folder (typically
+   `C:\Users\<name>\AppData\Local\Temp` on Windows, `/tmp` on macOS and Linux). **Never a bare file name.** In a session inside
    Obsidian the working directory *is* the vault, so `.obsitex-tmp.txt` lands in the
    manuscript (that happened on 02.10.2026). Delete the file after the insert. Write it
    exactly as it must appear: the command inserts the file's content character for character.

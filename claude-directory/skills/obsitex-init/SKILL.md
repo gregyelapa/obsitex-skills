@@ -3,9 +3,6 @@ name: obsitex-init
 description: Set up a new Obsitex writing project in an Obsidian vault — scaffolds a research project structure (organisation, research, interviews, data, exports) around the manuscript as Professional Thesis (scrbook), Simple Thesis, or Academic Paper (LaTeX preamble, DDS settings, ordered chapter files, bibliography), ready for the Obsitex Markdown-to-LaTeX converter.
 disable-model-invocation: true
 argument-hint: "[project folder]"
-metadata:
-  opencode/slash: "true"
-  opencode/autoinvoke: "false"
 ---
 
 # Obsitex Init — scaffold a new thesis / paper vault
@@ -2342,6 +2339,9 @@ The steps for copying and adapting:
    (project scaffold) or directly into the project folder (opt-out),
    **verbatim first** — the templates are tested wholes; do not improvise structure.
    Copy with a plain `cp`, never by reading a template and writing its content out again.
+   **In this form of the skill the template bibliography is stored as `refs.bib.txt`**
+   (the plugin directory takes no `.bib` file): rename the copy to `refs.bib` right away.
+   Every later step, and the converter, know it only as `refs.bib`.
 2. Then adapt in place **with the Edit tool, never through the shell** (see "Hard rules":
    the shell eats one backslash of every `\\` pair and silently flattens the title page):
    - **Citation style:** in `00 Document Setup.md`, set the biblatex option — **and, for the
