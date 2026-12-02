@@ -1,6 +1,6 @@
 ---
 name: obsitex-assistant
-description: Formatting and writing help inside an Obsidian vault that Obsitex converts to LaTeX/PDF. Use it for any request that names an Obsitex vault, project or manuscript. Also use it when the user asks how to write something so the converter handles it (heading, list, table, image, embedded PDF, citation, bibliography, footnote, quotation, cross-reference), wants a specific look in the PDF, finds something wrong or missing in it, wants the project checked before converting, or when text is about to be written into a manuscript file. Use it instead of a general Obsidian or Obsidian CLI skill when a note is added, moved or renamed, and when the user points at a spot in an open Obsidian note ("here", "at my cursor", "where the cursor is", "the table where my cursor stands in Obsidian", "the text I selected in Obsidian"). It carries the tested way to read that cursor and to keep the file order and the links right. Not for discussing the content or the argument of the work itself.
+description: Formatting and writing help inside an Obsidian vault that Obsitex converts to LaTeX/PDF. Use it for any request that names an Obsitex vault, project or manuscript. Also use it when the user asks how to write something so the converter handles it (heading, list, table, image, embedded PDF, citation, bibliography, footnote, quotation, cross-reference), wants a specific look in the PDF, finds something wrong or missing in it, pastes an Obsitex build error (a block starting "# Obsitex build error"), wants the project checked before converting, or when text is about to be written into a manuscript file. Use it instead of a general Obsidian or Obsidian CLI skill when a note is added, moved or renamed, and when the user points at a spot in an open Obsidian note ("here", "at my cursor", "where the cursor is", "the table where my cursor stands in Obsidian", "the text I selected in Obsidian"). It carries the tested way to read that cursor and to keep the file order and the links right. Not for discussing the content or the argument of the work itself.
 ---
 
 # Obsitex assistant
@@ -44,6 +44,7 @@ files is something the converter actually understands.
    | writes a footnote | `footnotes.md` |
    | writes a list | `lists.md` |
    | says "here", "at my cursor", "the text I selected" | `cursor.md` |
+   | is a pasted build error (`# Obsitex build error`) | `build-errors.md` |
    | anything else | the signpost table in `obsitex-conventions.md` |
 
    Several rows apply? Read each file. This holds even when the vault looks simple enough to
