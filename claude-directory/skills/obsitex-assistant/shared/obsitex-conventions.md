@@ -309,7 +309,9 @@ What must hold without looking anything up:
 
 ## Frontmatter keys (YAML at top of file)
 
-- `skip: true` or `latex-remark: true` — file is excluded from the document
+- `skip: true` — file is excluded from the document. The old OneLatex key `latex-remark: true`
+  was removed on 04.12.2026 and does nothing: a note that still carries it lands in the PDF.
+  When you meet it, tell the user and offer to replace it with `skip: true`.
 - `latex-heading-offset: N` — shifts all heading levels of the file by N
 - `title: …` — **ignored by the converter** (deliberately NOT a link identifier, decision
   N23; does not create a heading either)
