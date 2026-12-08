@@ -208,6 +208,14 @@ retroactively — so put the value back afterwards, or everything below inherits
 Exception: `documentClass` cannot be changed mid-document (first block wins, warning 92870).
 Invalid JSON leaves the state untouched.
 
+**Above the first block stands the app's own setting.** The user saves it in the browser (All
+Tools, Dynamic Document Settings), and it is the starting value of every field. That is why the
+block in `00 Document Setup.md` names **all 22 fields**: a field it leaves out takes the
+browser's value, so the same vault gives a different PDF in another browser, and nothing warns.
+Never remove a field from that block. When you write one for a project that has none, write all
+22 (`dds.md` lists them with the template values). The app's page does not show the vault's
+values, and a conversion does not change it. Measured 08.12.2026.
+
 **Every LaTeX command inside a `dds` block needs TWO backslashes.** The block is JSON, and
 JSON reads a backslash as an escape character: `"\begin"` is invalid, `"\\begin"` is
 correct. `\n` is the line break. **The failure is silent** — no warning, no marker in the

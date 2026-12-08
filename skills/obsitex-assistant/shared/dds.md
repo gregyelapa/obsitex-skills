@@ -11,8 +11,9 @@ They decide what LaTeX the converter emits.
 > never retroactive — is in `obsitex-conventions.md`. This file is the catalogue: what each
 > field does and what the templates set it to.
 
-There are **22 fields**. All three templates agree on every one of them except `documentClass`
-and `documentLevelIndex`.
+There are **22 fields**, and the block in `00 Document Setup.md` names every one of them (why:
+`obsitex-conventions.md`, "Above the first block stands the app's own setting"). All three
+templates agree on every one of them except `documentClass` and `documentLevelIndex`.
 
 ## Document class
 
