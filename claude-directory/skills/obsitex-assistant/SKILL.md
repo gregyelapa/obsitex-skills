@@ -55,7 +55,7 @@ files is something the converter actually understands.
 ## The project `AGENTS.md`, if there is one
 
 `obsitex-init` may have left an `AGENTS.md` in the project folder holding the decisions from
-the setup interview: `obsitex-manuscript`, `obsitex-ordering`, `obsitex-levels`,
+the setup interview: `obsitex-manuscript`, `obsitex-ordering`,
 `obsitex-chat-language` and the intentions behind them. Most AI tools load it on their own,
 so you usually have it already. **Projects set up before 06.10.2026** keep these facts in a
 marker block inside `CLAUDE.md` instead; with no `AGENTS.md` in the project folder, read
@@ -63,24 +63,14 @@ that block. Below, "the file" means whichever of the two holds the facts.
 
 - **It records what was agreed once, not what is true now.** On any disagreement the disk
   wins. Never "correct" a folder to match the file.
-- **Before you create a file or a folder inside the manuscript**, count its levels on disk
-  and compare them with `obsitex-levels`. **Count the way the setup question did, not
-  folders:** take the deepest Markdown file and count the folders above it that have a folder
-  note (a file with the folder's own name inside), then add one. A folder note does not count
-  its own folder. Grouping folders (`Subchapters`, `Unterkapitel`, …) and the area folders
-  (`Front Matter`, `Main Matter`, `Back Matter`, in older vaults `Frontmatter`/`Backmatter`)
-  have none, so they never count. So `Einleitung/Unterkapitel/Motivation.md` is 2,
-  `Einleitung/Motivation.md` and `Main Matter/Einleitung/Motivation.md` are 2 as well, and
-  `Einleitung.md` and `Einleitung/Einleitung.md` are 1. Counting plain folders gives a
-  different number for the same vault and a false alarm.
-  It differs? Then say so and
-  ask before writing — a flat manuscript can be a decision or an oversight, and only the user
-  knows which. Update the file with their answer. **Only there:** a question about a table or
-  a footnote does not touch the structure and needs no check.
-- **`obsitex-levels` is also where a new heading goes.** Within that depth it gets a file of its
-  own, and a single file above it becomes a folder first; below it, it goes into a file as
-  `##`. Without the value, the depth you counted above decides. Procedure:
-  `shared/headings.md`, "Where a new heading goes".
+- **`obsitex-levels` is retired (since 1.98.0).** Projects set up earlier carry it, and often a
+  sentence that tells you to count the levels on disk and to ask when the count differs from
+  it. **Ignore both.** The value limits nothing any more, and a different count is no reason
+  to ask: a new level is the normal case now. Every project follows one rule for headings:
+  every heading is a note of its own, and a heading with parts of its own gets a folder.
+  Procedure: `shared/headings.md`, "Where a new heading goes". The first time you create a
+  note in such a project, offer once, in one sentence at the end of your answer, to delete the
+  key and that sentence from the file (`Read` + `Edit`, never `Write`). Do it only on a yes.
 - **`00 Document Setup.md` stays the truth** for everything about the document itself. The
   file never repeats it; if it seems to, read the setup file.
 - **Before you say how deep the numbering or the contents list goes, read
@@ -89,7 +79,8 @@ that block. Below, "the file" means whichever of the two holds the facts.
   line that is commented out means the class default, and in every class used here that
   default numbers and lists down to `1.1.1`. Never tell the user a level is missing from the
   contents list without that check (twice wrong on 20.10.2026, measured with pdflatex).
-- **No such file?** Then the decisions live in the file tree alone, and you measure. Offer
+- **No such file?** Then the decisions live in the file tree alone, and you read them from
+  the disk. Offer
   once to write an `AGENTS.md` (contents and the `CLAUDE.md` rule: `obsitex-init/SKILL.md`,
   "The project `AGENTS.md`" and "Never overwrite an existing `AGENTS.md` or `CLAUDE.md`"), do
   not push, and never create it unasked.

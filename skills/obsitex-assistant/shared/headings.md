@@ -85,42 +85,61 @@ sections. Follow what the vault does: where the sibling sections sit in `Subchap
 one goes there too. Never create such a folder between a chapter and its sections in a vault
 that has none, and never remove one unasked.
 
-### Where a new heading goes: follow the folders, down to the project's depth
+### Where a new heading goes: every heading is a note
 
-**The depth of the project** is the number of heading levels that get files of their own:
+**One rule for every project:** every heading is a note of its own, and every note starts with
+a single `#`. **A heading that has parts of its own gets a folder**, with its note inside as
+the folder note. A heading without parts stays a single note. There is no lower limit: the
+rule goes as deep as the headings go.
 
-1. `obsitex-levels` in the project `AGENTS.md` (`1`, `2` or `3`), if it is there. In projects set up before 06.10.2026 it sits in a marker block in `CLAUDE.md`.
-2. Otherwise measure it on disk: take the deepest Markdown file in the manuscript, count the
-   folders above it that have a folder note, and add one. A flat manuscript is `1`.
+`##` and `###` inside a note work as well and give the same LaTeX (see "Both styles" below).
+They are the way out when a path on Windows gets too long (below), and the user may keep or
+write them anywhere. You write a new heading as `##` only in the cases this section names.
 
-If the two disagree, the assistant skill says what to do (say so and ask). Grouping folders
-never count, so the area folders of a professional thesis do not raise the depth.
+**Projects set up before skills 1.98.0** may carry `obsitex-levels` in their `AGENTS.md`, often
+with a sentence to count the levels and ask. It no longer limits anything: ignore it (the
+assistant skill, "The project `AGENTS.md`").
 
-**Then work out the level of the new heading**, counted the same way: a top heading of the
-manuscript is `1` (whether its `#` becomes `\chapter` or `\section`), one below it `2`. Then
-place it:
+**First find the place, then the form.** The new heading has one place in the document: on
+the same level as heading X, it comes after X and all of X's subheadings; one level below X,
+it comes after X's last subheading. Then:
 
-| New heading's level | Where it goes |
+| At that place … | The new heading becomes |
 |---|---|
-| within the depth | **a file of its own**, starting with a single `#`, in the folder of the heading above it |
-| below the depth | `##` / `###` inside the file of the heading above it, after that heading's last subheading |
+| no `##` block of the same note follows | **a note of its own**, starting with a single `#`, at that place: next to X's note (same level) or inside X's folder (one level below) |
+| a `##` block of the same note follows (the place lies between two blocks, or below a heading that is itself a `##` block) | a heading **inside that note**, at its place, with as many `#` as its level needs. A note cannot go between two blocks of another note. Say why in one sentence |
 
-**If the heading above is still a single file, it becomes a folder first.** `X.md` becomes
-`X/X.md`: the same name, now the folder note, its `#` unchanged, so the PDF does not move. Then
-the new file goes in next to it. In a professional thesis the folder is built where the file
-lay, inside `Main Matter`.
+**If the heading above the new note is still a single note, it becomes a folder first.** `X.md`
+becomes `X/X.md`: the same name, now the folder note, its `#` unchanged, so the PDF does not
+move. Then the new note goes in next to it. In a professional thesis the folder is built where
+the note lay, inside `Main Matter`.
 
-- **Headings already inside `X.md` stay there.** Its `##` blocks are not cut out into files of
-  their own unless the user asks. The folder note comes first in its folder, so the new file
-  still lands after them in the document: the new heading becomes the last subheading. Say
-  once, in the answer, that the old sections could become files too.
-- **A file cannot go between two `##` blocks.** If the new heading has to sit between headings
-  that stay inside the folder note, write it there as `##`, at its place, and say why.
-- **The file order goes along.** With number prefixes the names carry it: give the new file a
-  free number between the two files it goes between (`35` between `30` and `40`), or after
+- **Headings already inside a note stay there.** Never cut its `##` blocks out into notes of
+  their own unless the user asks: it moves their text, and every link `[[Note#Heading]]` to
+  them breaks (`links.md`). The folder note comes first in its folder, so a new note next to
+  it still lands after them in the document. Say once, in the answer, that the `##` blocks
+  could become notes too, and that links to them would then be updated with them.
+- **Long paths on Windows: count before you create a folder.** Windows allows at most 260
+  characters for the full path of a file, from the drive letter to the end of the file name,
+  and not every program follows the setting that allows more. Each level adds a folder name,
+  and the folder note repeats it. So when the path starts with a drive letter, count the full
+  path of every file the step creates (the folder note `…\Research Design\Research Design.md`
+  and the new note inside). **Above 240 characters, do not build it yet.** First propose a
+  shorter name for the folder and its folder note: the heading text stays in the `#` line, the
+  name is only the name. Two short names must not end up equal; cut by meaning, not by count.
+  If no short name works, propose the new heading as `##` inside the note above instead, and
+  mention that a vault higher up on the drive gives every path more room. Ask which, then do
+  it. On macOS and Linux skip the count.
+- **The file order goes along.** With number prefixes the names carry it: give the new note a
+  free number between the two notes it goes between (`35` between `30` and `40`), or after
   the last one when it goes to the end. Never renumber the other files. If no number is free
-  between the two, ask the user. With the Flexplorer plugin in Obsidian, the parent folder's
-  `customOrder` names files with `.md` and folders without (`"80 Conclusion.md"` →
+  between the two, ask the user. **The first note in a new folder** takes its number the way
+  this vault numbers the parts in its other folders: steps of ten in each folder (`10`, `20`,
+  `30`, what `obsitex-init` writes), or the parent's number with one digit added (`3` → `31`,
+  `32`). With no folder to copy from, start with `10`. If the vault's way runs out (a tenth
+  part where only one digit is added), ask. The folder note keeps its number; it comes first
+  in its folder whatever the numbers say. With the Flexplorer plugin in Obsidian, the parent
+  folder's `customOrder` names files with `.md` and folders without (`"80 Conclusion.md"` →
   `"80 Conclusion"`, same position), and the new folder gets its own entry with the folder note
   first. Procedure and the running-Obsidian case: the assistant skill, "Entering a new note in
   the Flexplorer order".
@@ -128,9 +147,9 @@ lay, inside `Main Matter`.
   the file name stays the same. A link that spells the folder path out must be updated
   (`links.md`).
 
-A flat chapter in a deeper project is no mistake. Vaults set up before v1.93.0 keep their last
-chapter flat on purpose, and a user may keep any chapter flat. It stays flat until it gets a
-new heading within the depth.
+A single note with `##` blocks is no mistake. Older projects have many (they were set up with
+fewer levels of files), and the user may write them. Such a note stays as it is until a new
+heading needs a note of its own next to it.
 
 **Both styles produce identical LaTeX.** `## Background` inside the folder note and
 `# Background` in a file next to it (or in its `Subchapters`) are the same thing. Moving a
@@ -361,8 +380,9 @@ The folder note stays a chapter, its parts become sections. `\appendix` is a swi
 everything after it becomes an appendix, whatever folder it sits in — only the order has to be
 right.
 
-For an appendix nobody touches again — interview transcripts, raw data — the simplest answer
-is usually to leave it as **one** file and structure it with `##` inside.
+An appendix that already is one file with `##` inside (pasted interview transcripts, raw
+data) stays that way. The rule decides where a *new* heading goes, it never cuts up what is
+there. Offer once to split it, as for any note with `##` blocks.
 
 ## Traps
 

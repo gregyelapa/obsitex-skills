@@ -286,7 +286,7 @@ correct tool — that is why the converter behaves this way.
 
 ## Headings and hierarchy
 
-Details, folder levels, depth limit, attributes and the appendix special cases: `headings.md`.
+Details, folder levels, numbering depth, attributes and the appendix special cases: `headings.md`.
 What must hold without looking anything up:
 
 - **Only `#` lines create heading _text_.** File and folder names never do — but the folder a
@@ -301,9 +301,13 @@ What must hold without looking anything up:
   note's `#` is its folder's own level, every other file's `#` sits one level below the folder
   note of its folder. A file starting with `##` works but can never become a folder without a
   text edit.
-- **A new heading within the project's depth (`obsitex-levels`) gets a file of its own**, and a
-  single file above it becomes a folder first (`X.md` → `X/X.md`). Only below that depth does
-  it go into an existing file as `##`. Procedure: `headings.md`, "Where a new heading goes".
+- **Every heading is a note of its own. A heading with parts of its own gets a folder**, with
+  its note inside as the folder note (`X.md` → `X/X.md`). There is no lower limit. `##` and
+  `###` inside a note work as well and give the same LaTeX; never cut existing ones out
+  unasked. `obsitex-levels` in an older `AGENTS.md` limits nothing any more. Procedure:
+  `headings.md`, "Where a new heading goes".
+- **On Windows, count the path before you create a note or a folder.** Above 240 characters
+  (the limit is 260), propose a shorter name first, otherwise `##` in the note above, and ask.
 - **A heading needs no blank line before it** — except directly under a **list item**, where
   the list swallows it.
 - Attributes at the end of the line: `# Title {-}` → unnumbered but in the table of contents ·

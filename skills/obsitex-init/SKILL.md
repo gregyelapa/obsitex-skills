@@ -30,20 +30,20 @@ document and PDF. This skill lays down everything the converter needs — docume
 1. [[#Before you start]] — read `shared/obsitex-conventions.md`, settle the project folder,
    read `VERSION`.
 2. [[#Open with this]] — the greeting: version, the two terms, the folder sketch.
-3. [[#Interview — twelve questions, each with its intro]] — twelve questions in fixed order,
+3. [[#Interview — eleven questions, each with its intro]] — eleven questions in fixed order,
    each one intro text first. Questions 1 and 2 share one dialog; from question 3 on, the
    options follow the intro text in the same chat message. The longer questions continue in their own sections:
    - [[#Question 3 in detail — Chapters or sections]]
    - [[#Questions 5 and 6 in detail — Sectioning depth]]
    - [[#Question 9 in detail — Project scaffold]]
-   - [[#Question 10 in detail — Splitting into folders]]
-   - [[#Question 11 in detail — Ordering variant A or B]]
-   - [[#Question 12 in detail — Folder notes ask, and recommend it clearly]]
+   - [[#Question 10 in detail — Ordering variant A or B]]
+   - [[#Question 11 in detail — Folder notes ask, and recommend it clearly]]
 4. [[#Scaffold]] — project folders, copy the template verbatim, adapt it to the answers, split
-   it into folders, set the file names. Its first lines give the order of work.
+   it into folders ([[#Splitting into folders — every heading is a file]], no question asks
+   about it), set the file names. Its first lines give the order of work.
 5. [[#Install the Flexplorer plugin]] and [[#Seed the Flexplorer order]] — only for variant A
-   of question 11.
-6. [[#Install the Folder notes plugin]] — only on a yes to question 12. Then
+   of question 10.
+6. [[#Install the Folder notes plugin]] — only on a yes to question 11. Then
    [[#The plugin list — `community-plugins.json`]], naming the add-ons that were installed.
 7. [[#Wrap up]] — the report to the user. Inside it:
    - [[#Switching the add-ons on — guide, then confirm]], for every add-on that was installed.
@@ -61,7 +61,7 @@ tenth.
 | Questions | Form |
 |---|---|
 | 1 and 2 (together) | the greeting, the intro text, then an AskUserQuestion dialog, all in the same reply |
-| 3 to 12 | **one chat message:** the confirmation sentence (below), the intro text, then the options as a lettered list, then one line saying how to answer. **No AskUserQuestion.** End the reply there and wait for the answer |
+| 3 to 11 | **one chat message:** the confirmation sentence (below), the intro text, then the options as a lettered list, then one line saying how to answer. **No AskUserQuestion.** End the reply there and wait for the answer |
 
 Questions 1 and 2 keep the dialog: they follow the greeting, which the model always writes as
 visible text, and their intro has come every time. Every other question is asked in the chat,
@@ -69,13 +69,14 @@ because a reply without a tool call cannot lose its text: the text *is* the repl
 
 - **Open every reply after an answer with one visible sentence that confirms it**, in the chat
   language and in plain words, naming the choice and never only its letter: *"Good, with
-  chapters."*, *"Then I lay out the whole project."* Then any note that belongs to that answer
-  (the depth note after question 10), then the intro text of the next question. Write the
+  chapters."*, *"Then I lay out the whole project."* Then any note that belongs to that answer,
+  then the intro text of the next question. Write the
   sentence first thing in the visible reply, before you think about the next question. **Why:**
   an intro text standing alone in front of a dialog reads to the model like preparation for the
   tool call, and preparation goes into thinking. An intro that follows text already written to
-  the user stays visible: the greeting carried questions 1 and 2 every time, and the depth note
-  carried question 11. This sentence gives every question that start.
+  the user stays visible: the greeting carried questions 1 and 2 every time, and a note sent
+  after an answer (the depth note of the splitting question, dropped in v1.98.0) carried the
+  question after it. This sentence gives every question that start.
 - **Visible text in your reply, never drafted in your thinking.** Text in your thinking is
   never shown to the user. An intro you only thought counts as no intro at all. Do not plan,
   draft or paraphrase the intro text in your thinking; copy it straight into the visible reply.
@@ -89,15 +90,16 @@ because a reply without a tool call cannot lose its text: the text *is* the repl
   ready to send: send it as written, translated into the chat language. It stands under its own
   heading **Intro text**, followed by a heading **Dialog** (questions with a dialog) or
   **Options** (questions in the chat): at the question itself (1 and 2 together, 4 to 8) or in
-  its "in detail" section (3, 9, 10, 11, 12); the entry in the interview list says which. Never
+  its "in detail" section (3, 9, 10, 11); the entry in the interview list says which. Never
   shorten it, never write your own instead, never send only its tip.
-- **Every intro text starts with its number**, *Question 3 of 12* (German: *Frage 3 von 12*),
+- **Every intro text starts with its number**, *Question 3 of 11* (German: *Frage 3 von 11*),
   already written into each one. The numbers are fixed: question 4 keeps its number also when
-  it has nothing to choose, and questions 1 and 2 share *Questions 1 and 2 of 12*. So the user
+  it has nothing to choose, and questions 1 and 2 share *Questions 1 and 2 of 11*. So the user
   always sees where they are, and the count never jumps.
 - **Never invent an option the skill does not name.**
 
-Why this rule stands first: runs on 02.10.2026 and 17.10.2026, with Sonnet 5.5 and with Opus 5.5,
+Why this rule stands first (question numbers as they were until v1.98.0, when the splitting
+question 10 was dropped and 11 and 12 became 10 and 11): runs on 02.10.2026 and 17.10.2026, with Sonnet 5.5 and with Opus 5.5,
 opened the dialogs for questions 5 to 7 (and later ones) with no visible text in front of them.
 In one run the intros went into thinking, and the session afterwards believed it had sent them.
 On 18.10.2026 a Sonnet 5.5 run sent the greeting and the intro of question 3 in full, then wrote
@@ -237,9 +239,9 @@ cover data. Each one is written out at its own question.
   and `Write` replaces the whole file without a trace. The Obsitex facts go into `AGENTS.md`;
   a `CLAUDE.md` only ever gets the line `@AGENTS.md`. Procedure: "Never overwrite an existing
   `AGENTS.md` or `CLAUDE.md`" below.
-- **Ask the twelve questions in their numbered order.** No question is held back for the end
+- **Ask the eleven questions in their numbered order.** No question is held back for the end
   because it feels like a good closing question. The cover data (8) is the one this happens to,
-  and it happened: asked after question 11, as "almost done, one more thing". It belongs in
+  and it happened: asked after the ordering question, as "almost done, one more thing". It belongs in
   block 2, before a single file question.
 - **One question at a time, from question 3 on.** Never two in one AskUserQuestion or one chat
   message, however well they seem to pair. Each one is prepared by its own intro text; a second
@@ -247,7 +249,7 @@ cover data. Each one is written out at its own question.
   the only exception, and it is the next rule.
 - **Every question starts with a visible intro text in the chat**, and every reply after an
   answer opens with one visible sentence confirming that answer. Never only in your
-  thinking, never a question without it. Questions 3 to 12 are asked in the chat, without
+  thinking, never a question without it. Questions 3 to 11 are asked in the chat, without
   AskUserQuestion. Details: the section of that name at the top of this file.
 - **Every sketch in the chat stays within 50 characters per line**, the ones this file gives
   and the ones you put together yourself (the file tree in the report, a folder sketch on
@@ -262,9 +264,10 @@ cover data. Each one is written out at its own question.
   to). **If a construct appears in none of them, it is unsupported** — do not invent it, tell
   the user Obsitex does not know it and offer the nearest thing that works.
 - **Never write a `.md` file whose first heading has more than one `#`.** A folder note's `#`
-  is its folder's own level, every other file's `#` one level below. Where the folder limit stops the splitting, the file at
-  that level takes its whole substructure inside itself as `##`, `###` — never as sibling
-  files. This holds for every template and for anything the skill generates later.
+  is its folder's own level, every other file's `#` one level below. **Every heading of the
+  body becomes a file of its own, and a heading with parts of its own becomes a folder** (see
+  "Splitting into folders"), with no lower limit. Never write sibling files that start with
+  `##`. This holds for every template and for anything the skill generates later.
 - **Every folder meant as a level gets its folder note**, the file with the folder's exact
   name; that is what makes it a structure folder. Without it the folder adds no level, silently. Rename folder and folder note together.
   **Never give a file inside `Front Matter`, `Main Matter`, `Back Matter` or any other grouping
@@ -408,9 +411,9 @@ A few questions and I will lay it out for you.
 
 <!-- /greeting -->
 
-## Interview — twelve questions, each with its intro
+## Interview — eleven questions, each with its intro
 
-**Few questions, never short intros.** The interview is kept to these twelve questions, then
+**Few questions, never short intros.** The interview is kept to these eleven questions, then
 defaults. That is the only sense in which it is short. Every question still starts with its
 intro text (see "Every question starts with a visible intro text" at the top).
 
@@ -420,10 +423,15 @@ chapters, headings, page numbers and the table of contents, not about document c
 packages, environments or DDS. Where a technical name is unavoidable, put it in
 parentheses after the plain wording.
 
-### Overview — the twelve questions
+### Overview — the eleven questions
 
 The numbers are fixed. Every mention of a question in this file, and every heading below, uses
 them. Ask in exactly this order.
+
+**No question about splitting into folders (since v1.98.0).** Until then question 10 asked
+whether a part is one file or a folder, and how deep. It is gone: every heading becomes a file,
+and a heading with parts of its own becomes a folder ("Splitting into folders — every heading
+is a file"). The old questions 11 and 12 are now 10 and 11.
 
 | # | Block | Question | Form | Details |
 |---|---|---|---|---|
@@ -436,16 +444,15 @@ them. Ask in exactly this order.
 | 7 | 2 · the document | Citation style | chat message | here |
 | 8 | 2 · the document | Cover data | chat message, then free text on A | here |
 | 9 | 3 · the files | Project structure | own, sketches A/B | "Question 9 in detail" |
-| 10 | 3 · the files | How the parts are split up | own, sketches A/B/C | "Question 10 in detail" |
-| 11 | 3 · the files | File order: variant A or B | own, sketches A/B | "Question 11 in detail" |
-| 12 | 3 · the files | Folder notes | own, asked last | "Question 12 in detail" |
+| 10 | 3 · the files | File order: variant A or B | own, sketches A/B | "Question 10 in detail" |
+| 11 | 3 · the files | Folder notes | own, asked last | "Question 11 in detail" |
 
 ### When there is no question tool
 
 This file is written for Claude Code, where questions go through **AskUserQuestion**: a box with
 clickable options, and a sketch beside them (`preview`). Other tools may have a similar tool
 under another name. **Use it if you have one.** If you have none, ask in plain chat text. Every
-rule in this file still holds, only the form changes. **Questions 3 to 12 always use this form**,
+rule in this file still holds, only the form changes. **Questions 3 to 11 always use this form**,
 also when a question tool exists (see "Every question starts with a visible intro text"):
 
 - **"Dialog"** means one chat message that ends with the question and waits for the answer.
@@ -475,7 +482,7 @@ Reply with the letter.
 
 **Every question from 3 on is asked on its own, in its own chat message. The language pair is
 the only exception.** So: one dialog for
-questions 1 and 2 together, then one question at a time. Eleven in all, ten when the template
+questions 1 and 2 together, then one question at a time. Ten in all, nine when the template
 question falls away.
 
 AskUserQuestion can hold four questions at once, and bundling would save clicks. Do not use it.
@@ -497,7 +504,7 @@ the user, not by review:
   both written out of the numbering answer. Side by side, they could only be phrased
   conditionally ("at 1.1.1 I recommend this, from 1.1.1.1 on that"), leaving the user to work
   out which half applied — exactly the work the dialog exists to take off their hands.
-- **The project structure beside the splitting.** The two heaviest questions of the interview,
+- **The project structure beside the splitting** (a question dropped in v1.98.0). The two heaviest questions of the interview,
   each needing its own picture, arriving as two tabs. The second tab opened while the user was
   still reading the first sketch.
 - **Across the block boundary.** Blocks 2 and 3 promise that the document is settled before the
@@ -510,8 +517,8 @@ simply never in question again.
 ### Option letters — the anchor between the sketch and the options
 
 **Every question that carries a mockup labels its options `A`, `B`, `C`, in the sketch and in
-the list of options alike.** The five are: chapters or sections (question 3), the project
-structure (9), the splitting (10), variant A or B (11), Folder notes yes or no (12).
+the list of options alike.** The four are: chapters or sections (question 3), the project
+structure (9), variant A or B (10), Folder notes yes or no (11).
 
 The letter exists because the sketch and the list need not be in the same order. The sketch is
 free to run from coarse to fine, the list puts the recommended option first. Without an anchor
@@ -520,15 +527,15 @@ same time.
 
 Three rules, or it makes things worse instead of better:
 
-- **The letter always sits directly in front of the name, never on its own.** "A, the folder per
-  chapter" — never "take A". A bare letter sends the reader back up to look it up, which is the
+- **The letter always sits directly in front of the name, never on its own.** "A, the full
+  project scaffold" — never "take A". A bare letter sends the reader back up to look it up, which is the
   work the letter was supposed to remove.
-- **Letters, not numbers.** The splitting question already counts levels 1, 2, 3. An "option 3"
+- **Letters, not numbers.** The depth questions already talk in numbers (`1.1.1`). An "option 3"
   next to "three levels" is a trap.
 - **The same letter for the same thing in both places**, whatever the order. `A` in the sketch
   and `A` in the list, even when `A` sits second in the sketch and first in the list.
 
-The letters are per question. Questions 11 and 12 use `A` and `B` too, for something else entirely —
+The letters are per question. Questions 10 and 11 use `A` and `B` too, for something else entirely —
 that is fine, they live in different messages, and the rule above keeps every mention readable
 on its own.
 
@@ -566,7 +573,7 @@ Send it first, directly under the greeting, as its own block with its own bold
 heading; translated into the language the user has written in so far, English if they have
 written nothing yet; keep the example names exactly as they are.
 
-> *Questions 1 and 2 of 12*
+> *Questions 1 and 2 of 11*
 >
 > **First, two questions about language**
 >
@@ -601,20 +608,20 @@ descriptions.
 
 From here on, communicate in the chat language — including the remaining questions.
 
-### Blocks 2 and 3 — questions 3 to 12
+### Blocks 2 and 3 — questions 3 to 11
 
-**These ten questions**, then use defaults
-and tell the user everything can be changed later. All ten apply to every template, except
+**These nine questions**, then use defaults
+and tell the user everything can be changed later. All nine apply to every template, except
 question 4, which falls away with chapters. Keep the
 blocks in this order: first what the finished document looks like, then how Obsitex lays the
 files out and keeps them in order.
 
-**The numbers are the order, not a list.** Ask 3, 4, 5, 6, 7, 8, then 9, 10, 11, 12. **Question 8,
+**The numbers are the order, not a list.** Ask 3, 4, 5, 6, 7, 8, then 9, 10, 11. **Question 8,
 the cover data, is the one that drifts:** it is the only free-text question, it needs no
 decision, and after it the interview is over, so it reads like a natural closing question. It is
 not one. It says what the document *is*, which is block 2, and block 3's whole promise is that
 the document is settled before the files come up. Measured 26.08.2026: it was asked after
-question 11, as "almost done, one more thing".
+the ordering question, as "almost done, one more thing".
 
 ### Block 2 — how the document looks (questions 3 to 8)
 
@@ -630,8 +637,8 @@ Only the ones matching the previous answer:
 - with chapters → `professional-thesis` (numbered chapters, front matter with roman
   page numbers, lettered appendices — for master theses and dissertations). This is
   currently the only one; skip the question and send the intro text below instead.
-  It ships as one template with one file per chapter; the folders (the default of the
-  splitting question in block 3 is three levels) are built from it by rule.
+  It ships as one template with one file per chapter; the folders are built from it by
+  rule ("Splitting into folders — every heading is a file").
 - without chapters → `simple-thesis` (title page, table of contents, lists of figures
   and tables, sections, bibliography, appendix — for seminar papers and shorter
   theses) or `academic-paper` (lean: title block on the first page, abstract with
@@ -645,7 +652,7 @@ matches answer 3; never both.
 *With chapters.* There is nothing to choose, so this text replaces the question: send it,
 open no dialog, and go on to question 5.
 
-> *Question 4 of 12*
+> *Question 4 of 11*
 >
 > **Your template**
 >
@@ -655,7 +662,7 @@ open no dialog, and go on to question 5.
 
 *Without chapters:*
 
-> *Question 4 of 12*
+> *Question 4 of 11*
 >
 > **Which template fits your document?**
 >
@@ -695,7 +702,7 @@ never both, and never change one into the other.
 
 *With chapters:*
 
-> *Question 5 of 12*
+> *Question 5 of 11*
 >
 > **How deep should your headings be numbered?**
 >
@@ -720,7 +727,7 @@ never both, and never change one into the other.
 
 *Without chapters:*
 
-> *Question 5 of 12*
+> *Question 5 of 11*
 >
 > **How deep should your headings be numbered?**
 >
@@ -783,7 +790,7 @@ never more than one, and never change the numbers in it.
 
 *After answer 5 = 1.1.1* (with or without chapters):
 
-> *Question 6 of 12*
+> *Question 6 of 11*
 >
 > **How deep should the table of contents go?**
 >
@@ -795,7 +802,7 @@ never more than one, and never change the numbers in it.
 
 *After answer 5 = 1.1.1.1* (with or without chapters):
 
-> *Question 6 of 12*
+> *Question 6 of 11*
 >
 > **How deep should the table of contents go?**
 >
@@ -808,7 +815,7 @@ never more than one, and never change the numbers in it.
 
 *After answer 5 = 1.1.1.1.1* (with or without chapters):
 
-> *Question 6 of 12*
+> *Question 6 of 11*
 >
 > **How deep should the table of contents go?**
 >
@@ -821,7 +828,7 @@ never more than one, and never change the numbers in it.
 
 *After answer 5 = 1.1.1.1.1.1* (with chapters only):
 
-> *Question 6 of 12*
+> *Question 6 of 11*
 >
 > **How deep should the table of contents go?**
 >
@@ -885,7 +892,7 @@ read as the same thing twice. It stays available on request; the tip names it.
 
 Send it first, translated; keep the example citations exactly as they are.
 
-> *Question 7 of 12*
+> *Question 7 of 11*
 >
 > **How should sources appear in your text?**
 >
@@ -948,7 +955,7 @@ Send it first, translated. The field list matches the template.
 
 *professional-thesis and simple-thesis:*
 
-> *Question 8 of 12*
+> *Question 8 of 11*
 >
 > **What goes on the title page?**
 >
@@ -961,7 +968,7 @@ Send it first, translated. The field list matches the template.
 
 *academic-paper:*
 
-> *Question 8 of 12*
+> *Question 8 of 11*
 >
 > **What goes into the title block?**
 >
@@ -990,10 +997,11 @@ dialog around an invented option ("Master Thesis, details via Other", 17.10.2026
    short list, and wait for the reply. A field the user leaves out keeps its placeholder; do
    not ask again for it.
 
-### Block 3 — how Obsitex lays the files out and orders them (questions 9 to 12)
+### Block 3 — how Obsitex lays the files out and orders them (questions 9 to 11)
 
-This block goes from large to small: first the whole project folder, then how its parts are
-split up, then the order of the single files.
+This block goes from large to small: first the whole project folder, then the order of the
+single files, then how a folder shows up in Obsidian. How the parts are split into files is no
+question: every heading becomes a file ("Splitting into folders — every heading is a file").
 
 #### Question 9 — Project structure
 
@@ -1003,25 +1011,17 @@ folders for the whole research project, with the manuscript in its own subfolder
 **A folder sketch on both options.** **Intro text**, the two sketches and the options:
 see "Question 9 in detail" → "How to ask it" below.
 
-#### Question 10 — How the parts are split up
+#### Question 10 — How the file order is controlled: variant A or B
 
-One file per part, or a folder of files, and how deep?
-**Three options, default three levels.** Asked for **every** template, and produced the
-same way for all of them: every template ships flat and is transformed by rule after
-copying. **A folder sketch on every option.** **Intro text**, the
-sketches, the options, the depth note and the rules: see "Question 10 in detail" below.
-
-#### Question 11 — How the file order is controlled: variant A or B
-
-Ask this after question 10, and
+Ask this after question 9, and
 before scaffolding: it decides the file names. **Intro text**, sketches and options: see
-"Question 11 in detail" below.
+"Question 10 in detail" below.
 
-#### Question 12 — Folder notes: install it or not
+#### Question 11 — Folder notes: install it or not
 
 Ask this **last**. It is the user's choice, because
 it is third-party code in their vault, but **recommend it clearly**. It is asked in both
-ordering variants. **Intro text**, sketch and options: see "Question 12 in detail" below.
+ordering variants. **Intro text**, sketch and options: see "Question 11 in detail" below.
 
 ## Question 3 in detail — Chapters or sections
 
@@ -1060,7 +1060,7 @@ fails it. They stay inside their fenced code block, so the monospace alignment s
 Send it first, as written, translated into the chat language, mockups included;
 re-align the boxes after translating.
 
-> *Question 3 of 12*
+> *Question 3 of 11*
 >
 > **Does your outline start with chapters or with sections?**
 >
@@ -1383,7 +1383,7 @@ attention. **Point back to it instead**, then let the two sketches carry the cho
 Send it first, as written, translated into the chat language; the folder names
 in the sketches follow the table below.
 
-> *Question 9 of 12*
+> *Question 9 of 11*
 >
 > **Should I lay out your whole project, or only the manuscript?**
 >
@@ -1506,18 +1506,25 @@ ever sees them. The numbers below apply to **variant B**; in variant A drop them
 - **Do not put `.obsidian` into the manuscript** — it belongs in the project folder
   so the whole project is one vault; see "Install the Flexplorer plugin".
 
-## Question 10 in detail — Splitting into folders
+## Splitting into folders — every heading is a file
 
-A top-level part can be **one file** or **a folder holding several files**. Ask this for
-**every** template. The skill produces the answer the same way for all of them: **copy the
-flat template, then build the folders from the rules below** ("Building it by rule").
+**One rule, the same for every template, and no question about it (since v1.98.0):**
+
+> **Every heading is a file. A heading with parts of its own becomes a folder**, with its file
+> inside as the folder note. Every file starts with a single `#`.
+
+There is no lower limit: the rule goes as deep as the headings go. The skill produces it the
+same way for all three templates: **copy the flat template, then build the folders from the
+rules below** ("Building it by rule"). Until v1.98.0 question 10 let the user choose one file
+per part, a folder per part, or three levels, and the project `AGENTS.md` recorded the answer
+as `obsitex-levels`. Both are gone; why: "Why every heading is a file" below.
 
 Every template therefore has two kinds of files:
 
 | Kind | Which files | What happens after copying |
 |---|---|---|
 | **Fixed** | `00 Document Setup.md`, and in `professional-thesis` everything in `Front Matter/` and `Back Matter/` plus `Switch to Main Matter.md` | the shape never changes. Only the gaps are filled in (cover data, citation style, language) |
-| **Chapters** (sections without chapters) | the body files: in `professional-thesis` the other files in `Main Matter/`, in the flat templates the files named in the table under "Building it by rule" | stay as they are for one file per part; become folders by rule for two or three levels |
+| **Chapters** (sections without chapters) | the body files: in `professional-thesis` the other files in `Main Matter/`, in the flat templates the files named in the table under "Building it by rule" | become folders by rule |
 
 The fixed files hold the raw LaTeX (title page, lists, bibliography, the switches). They are
 copied and never rebuilt, because a model rewriting them loses backslashes (see "Hard
@@ -1533,14 +1540,14 @@ The rules only move text, they never invent it. A new body file in a template ne
 blocks too, or it becomes a folder with nothing but its folder note.
 
 **The third level is in the templates as well**, but in **one section per
-template only**, so users with one or two levels do not have to delete a pile of `###`:
-`professional-thesis` Methodology → Data Collection (Interviews, Survey), `simple-thesis`
-Literature Review → Current State of Research (Topic A, Topic B), `academic-paper` Methods →
-Data (Sample, Variables). That matches the option C sketch: only a section that grew gets a
-folder. No fourth level: the skill builds at most three, so a `####` would only be clutter.
+template only**: `professional-thesis` Methodology → Data Collection (Interviews, Survey),
+`simple-thesis` Literature Review → Current State of Research (Topic A, Topic B),
+`academic-paper` Methods → Data (Sample, Variables). It shows that only a section that has
+parts gets a folder. The templates stop there, so a new project has three levels of files.
+Deeper levels come when the user writes them; the rule has no limit.
 
-**Why it matters** (background; the user hears it through the intro text of question 10): a
-part grows. Once a file holds fifty pages, the smallest thing you can move around is the whole
+**Why it matters** (background; the user hears it through the remark in the folder note
+`Introduction` and one sentence in the report, see "Wrap up"): a part grows. Once a file holds fifty pages, the smallest thing you can move around is the whole
 part, and rearranging your argument means cutting and pasting inside a wall of text. With a
 folder per part each section is its own small file, and you rearrange them without cutting
 text — Obsitex reads the level from where a file sits, so **moving a file never means editing
@@ -1555,9 +1562,10 @@ deep it sits,
 can be moved anywhere without touching its headings, and can be turned into a folder later
 without an edit.
 
-It follows that **splitting stops at the folder limit**: where no deeper folder is allowed,
-the file at that level absorbs its whole substructure as `##`, `###` — it does not hand it to
-sibling files. Sibling files starting with `##` are exactly what this rule forbids.
+It follows that a heading with parts of its own never hands them to sibling files that start
+with `##`: its parts become files **inside its folder**, each starting with a single `#`.
+`##` and `###` inside a file still work and give the same LaTeX; the user may write them, but
+the skill never builds them into the body.
 
 **When a file becomes a folder, its level stays the same.** The folder takes the place where
 the file stood, and the file moves inside it under the folder's own name: its **folder note**,
@@ -1625,257 +1633,34 @@ there:** give a file the folder's own name. `Front Matter/Front Matter.md` would
 note and push everything else in `Front Matter` one level down. This is why the switch files
 are called `Switch to Front Matter` and `Switch to Main Matter`, never just `Front Matter`.
 
-**What each answer builds** (the letters are those of the options; labels and wording: "How to
-ask it" below):
+**What it builds:** every chapter that has sections is a folder with its own folder note, its
+sections are files right next to it, and a section that has subsections of its own becomes a
+folder with its folder note too, with its subsections as files inside, so it takes its parts
+along when moved. The same one level further down, as far as the headings go. →
+the template, then "Building it by rule" including step 4.
 
-- **C, three levels (recommended).** Every chapter that has sections is a folder with its own
-  folder note, its sections are files right next to it, and a section that has subsections of
-  its own becomes a folder with its folder note too, with its subsections as files inside, so
-  it takes its parts along when moved.
-  → the template, then "Building it by rule" including step 4; the template carries the third
-  level as `###` in one section per template, so the rules build it too.
-- **A, a folder per chapter, two levels.** As C, but the subsections stay inside their
-  section's file as `##`. → the template, then "Building it by rule" without step 4
-- **B, one file per chapter.** Simplest to look at; a long chapter becomes a long file,
-  and its sections sit inside it as `##`. → the template as it is copied
+**Why every heading is a file (decided 15.12.2026, `academic-paper` included):**
 
-**A "level" here is a heading level that gets its own files** — not a folder in the tree.
-`Front Matter`, `Main Matter` and `Back Matter` are grouping folders and never count.
+- **The file list shows the table of contents**: in Obsidian, and with the chapter numbers in
+  the Obsitex extension for VS Code, which shows one number per file and none for a `##`
+  inside it.
+- **Going deeper later is cheap** (a file becomes a folder without a text edit). Going back to
+  fewer files means merging them, and moving a `##` heading out into a file of its own later
+  silently breaks every link `[[File#Heading]]` to it.
+- **No reason for a limit is left.** Folders and `##` give the same LaTeX (measured
+  15.12.2026, down to level 5). How deep the numbering goes is a line in the preamble
+  (questions 5 and 6), not a matter of folders. A short file has no drawback of its own.
+- **The ready-made vaults of the Obsitex app are built the same way**, for all three templates.
+  Two rules for the same thing would contradict each other.
 
-**Why three levels is the default (decided 28.10.2026):** the numbering and the contents list
-of every template go down to `1.1.1` at the recommended answers of questions 5 and 6, and so do
-three levels of files. **The file list then shows the table of contents**: in Obsidian, and
-with the chapter numbers in the Obsitex extension for VS Code, which shows one number per file
-and none for a `##` inside it. What lies deeper than `1.1.1` is unnumbered and not in the
-contents list, and it is the only thing that stays inside a file as `##`. Going deeper later
-is cheap (a file becomes a folder without a text edit); going back to fewer levels means
-merging files and breaks links to them, so the default is not the shallow end any more.
+The one limit that remains is the length of a path on Windows. The skill's templates stay far
+below it; the assistant checks it when it builds deeper (`shared/headings.md`, "Long paths on
+Windows").
 
-**One rule in every shape, no exception:** a part with parts of its own becomes a folder, a
-part without stays a file. In A and C every chapter with sections is a folder, the last one
-included. A chapter without sections stays a file in every shape (`80 Conclusion` in
-`simple-thesis`, `70 Conclusion` in `academic-paper`). Every file, in every shape, starts
-with a single `#`.
-
-### How to ask it — a sketch per option, then the depth note
-
-**Two finished versions**, for the intro text, the options and the depth note: one
-with chapters (`professional-thesis`), one without (`simple-thesis`, `academic-paper`). They
-differ in the word ("chapter" or "section") and in the names in the sketches. Send the one that
-matches answer 3 as written; never mix them and never change one into the other. A third word
-for the same thing is how this question loses people.
-
-**The intro text** does two things: it puts the shapes one below the other,
-and it says they produce the **same PDF**. The second half is what takes the weight out of the
-question — the answer decides how the user works, not how the document looks.
-
-#### Intro text
-
-Send it first, as written, translated into the chat language. Send **one** of the two
-versions, the one that matches answer 3.
-
-*With chapters:*
-
-> *Question 10 of 12*
->
-> **Should a chapter be one file, or a folder of files?**
->
-> A chapter grows. So the question is whether a chapter is one file, or a folder with several
-> files in it.
->
-> ```
-> C  Three levels
->
-> Introduction/
->    Introduction.md
->    Motivation/    ← has subsections, so it is a folder
->       Motivation.md
->       Background.md
->    Problem Statement.md
->
-> 4 files. Your file list shows the table of contents.
->
-> A  A folder per chapter
->
-> Introduction/
->    Introduction.md
->    Motivation.md
->       ## Background
->    Problem Statement.md
->
-> 3 files. Subsections stay inside their file.
->
-> B  One file per chapter
->
-> Introduction.md
->    # Introduction
->    ## Motivation
->    ### Background
->    ## Problem Statement
->
-> 1 file. Reorder by cutting and pasting.
-> ```
->
-> All three give exactly the same PDF:
->
-> ```
-> 1      Introduction
-> 1.1    Motivation
-> 1.1.1  Background
-> 1.2    Problem Statement
-> ```
->
-> So you are choosing how you work, not how the document looks. More folders are easy to add
-> later: a file becomes a folder without any change to its text.
->
-> I recommend **C, three levels**: every heading down to 1.1.1 becomes a file of its own. So
-> your file list reads like your table of contents, and you rearrange without cutting text.
-
-*Without chapters:*
-
-> *Question 10 of 12*
->
-> **Should a section be one file, or a folder of files?**
->
-> A section grows. So the question is whether a section is one file, or a folder with several
-> files in it.
->
-> ```
-> C  Three levels
->
-> Introduction/
->    Introduction.md
->    Background/    ← has sub-subsections, so it is a folder
->       Background.md
->       Earlier Studies.md
->    Problem Statement.md
->
-> 4 files. Your file list shows the table of contents.
->
-> A  A folder per section
->
-> Introduction/
->    Introduction.md
->    Background.md
->       ## Earlier Studies
->    Problem Statement.md
->
-> 3 files. Sub-subsections stay inside their file.
->
-> B  One file per section
->
-> Introduction.md
->    # Introduction
->    ## Background
->    ### Earlier Studies
->    ## Problem Statement
->
-> 1 file. Reorder by cutting and pasting.
-> ```
->
-> All three give exactly the same PDF:
->
-> ```
-> 1      Introduction
-> 1.1    Background
-> 1.1.1  Earlier Studies
-> 1.2    Problem Statement
-> ```
->
-> So you are choosing how you work, not how the document looks. More folders are easy to add
-> later: a file becomes a folder without any change to its text.
->
-> I recommend **C, three levels**: every heading down to 1.1.1 becomes a file of its own. So
-> your file list reads like your table of contents, and you rearrange without cutting text.
-
-**No number prefixes in the sketches.** Variant A or B comes only in
-the next question, so the file names are not known yet, the same reason as for the sketches in
-the greeting and the project structure. A number the user will not get also pulls the eye away
-from the one thing asked here: file or folder. Measured 27.09.2026: two runs showed
-`30 Introduction/` and `10 Motivation.md`, and both users then chose drag & drop, which has no
-numbers at all.
-
-**C has its own sketch in the intro text.** It is a third of the choice, and a letter with
-nothing to point back to is worse than no letter.
-
-#### Options
-
-In the same chat message, directly under the intro text, translated into the chat language.
-No AskUserQuestion: end the reply after the last line and wait for the answer.
-
-*With chapters:*
-
-```
-C: Three levels (recommended). Every heading down to 1.1.1 becomes a file of its own, so the file list reads like the table of contents.
-A: A folder per chapter, two levels. Sections become files of their own, subsections stay inside their section's file.
-B: One file per chapter. All its sections are written inside it. Reordering sections means cutting and pasting text.
-Reply with the letter.
-```
-
-*Without chapters:*
-
-```
-C: Three levels (recommended). Every heading down to 1.1.1 becomes a file of its own, so the file list reads like the table of contents.
-A: A folder per section, two levels. Subsections become files of their own, sub-subsections stay inside their subsection's file.
-B: One file per section. All its subsections are written inside it. Reordering subsections means cutting and pasting text.
-Reply with the letter.
-```
-
-**Two things the descriptions deliberately do not say**, because both would be untrue:
-
-- **Not "the whole document".** The skill builds no folders in `Front Matter` and `Back
-  Matter`, so an appendix with sections keeps them inside its file. C says "every heading down
-  to 1.1.1" because that is what the body gets, and the sketches show only the body.
-- **Not "reorder by dragging".** Dragging belongs to the drag & drop variant of **question 11**
-  — the next question, and not the same letters as the ones above. Pick the other one there
-  and the order comes from the number in the file name, so reordering is renaming. This option
-  must not promise something that has not been decided yet. All three descriptions therefore
-  compare the one thing that holds either way: whether you have to cut text.
-
-#### After the answer: the depth note
-
-**Send the depth note after the answer** as plain chat text — not as a tip (a tip may only say
-"this is adjustable", see "Tips"). Hardly anyone wants every level as folders. The note is not
-there to sell the depth; it is there so the ceiling is visible and the system stops looking
-arbitrary.
-
-*With chapters:*
-
-> Deeper is possible. Folders nest as far down as your document class has headings.
->
-> **Your document has chapters, so there are six levels:** chapter, section, subsection,
-> sub-subsection, paragraph, subparagraph. LaTeX has nothing below that.
->
-> Folder depth and `#` lines add up: a file on level 2 with a `##` inside it sits on level 3.
->
-> Want to go deeper at some point? Tell me and I will set up what it takes.
-
-*Without chapters* (one level fewer, because the chapter in front is missing):
-
-> Deeper is possible. Folders nest as far down as your document class has headings.
->
-> **Your document has no chapters, so there are five levels:** section, subsection,
-> sub-subsection, paragraph, subparagraph. LaTeX has nothing below that.
->
-> Folder depth and `#` lines add up: a file on level 2 with a `##` inside it sits on level 3.
->
-> Want to go deeper at some point? Tell me and I will set up what it takes.
-
-**Keep the note to the levels themselves.** What "what it takes" means — numbering has to be
-deepened past level 3 or a cross-reference points at the wrong place, and from level 5 (level 4
-without chapters) the heading runs into the body text — is a LaTeX matter, not a folder matter.
-Two warnings about typesetting inside a question about folders is more than the user can hold,
-and the numbering was already settled in block 2. **Say it only if the user actually goes
-deeper**, and then follow "Questions 5 and 6 in detail".
-
-**Three levels is as deep as the skill builds, and the default.** Deeper is the user's own move
-later, and the note is what turns it into a move they can make instead of a wall they run into.
-Beyond three, the deepest files land where LaTeX stops numbering them and, from level 5 (level
-4 without chapters), stops setting them as headings of their own line; the numbering question
-then has to be reopened (see "Questions 5 and 6 in detail"). A `##` inside a file of the third
-level is level 4 already. That is no defect of the shape: it is the same heading a `###` in a
-two-level file gives, unnumbered and outside the contents list, just as the file list leaves it
-out. Why three is the default: "What each answer builds" above.
+**One rule, no exception:** a part with parts of its own becomes a folder, a part without
+stays a file. Every chapter with sections is a folder, the last one included. A chapter without
+sections stays a file (`80 Conclusion` in `simple-thesis`, `70 Conclusion` in
+`academic-paper`). Every file starts with a single `#`.
 
 ### Building it by rule — every template
 
@@ -1904,9 +1689,9 @@ other conclusions do not. Until v1.93.0 it stayed a file on purpose, to show tha
 can stand side by side; that made the one chapter look like a mistake in a vault the user had
 asked to be split, and it broke the one rule above (decided 28.10.2026).
 
-Front matter, lists and the bibliography never become folders: they carry no substructure. The
-appendix stays one file too — an appendix nobody rearranges is better structured with `##`
-inside (see "When an appendix outgrows one file" in `shared/headings.md`).
+Front matter, lists, the bibliography and the appendix never become folders: none of them
+carries a `##` in the template. An appendix that grows parts later follows the same rule
+(see "When an appendix outgrows one file" in `shared/headings.md`).
 
 **The transformation, per file:**
 
@@ -1924,11 +1709,11 @@ inside (see "When an appendix outgrows one file" in `shared/headings.md`).
    the rest of the remark. Below the remark there is nothing left to point at: the parts now lie
    next to the folder note as files. Measured 28.10.2026 (TF04): five folder notes still said
    "below".
-4. **Three levels (option C) only:** repeat steps 1 to 3 one level down, for every section
-   file from step 3 that now holds `##` blocks (they were `###` in the template). Its folder
-   goes **inside the chapter folder**, and the section file becomes its folder note. Sections
-   without `##` stay files. For one or two levels skip this step: the `##` stays inside the
-   section file.
+4. **Repeat steps 1 to 3 one level down**, for every file from step 3 that now holds `##`
+   blocks (they were `###` in the template). Its folder goes **inside the folder of its
+   parent**, and the file becomes its folder note. Files without `##` stay files. Go on like
+   this as long as a new file still holds a `##`; there is no limit. In the templates of this
+   skill it ends after one round, with the three sections named under "The third level".
 5. **Every template: one remark changes with the shape.** In the flat template the remark of
    `Introduction` explains the `##` ("one # creates a chapter, ## a section …", without
    chapters "One # creates a section, ## a subsection …"); in the folder shape it must explain
@@ -2017,7 +1802,7 @@ inside (see "When an appendix outgrows one file" in `shared/headings.md`).
      hoch, ohne Warnung.
      ```
 
-     **If the user said no to Folder notes (question 12),** three sentences change, because
+     **If the user said no to Folder notes (question 11),** three sentences change, because
      nothing is underlined and nothing renames along: the second paragraph becomes "This file
      carries the name of its folder, so it is the folder's folder note. A folder with a
      folder note is called a structure folder." ("Diese Datei trägt den Namen ihres Ordners,
@@ -2071,28 +1856,24 @@ inside (see "When an appendix outgrows one file" in `shared/headings.md`).
    All other remarks keep their content. Their language still follows the chat language
    (see "Scaffold", step 2).
 
-Number prefixes follow the ordering variant, decided in question 11: variant B numbers
+Number prefixes follow the ordering variant, decided in question 10: variant B numbers
 the new files `10 `, `20 `, `30 ` in steps of ten; variant A leaves them without prefixes.
 
 **Check before you finish:** every file starts with exactly one `#`, every new folder holds a
-file of the same name, and no structure folder sits inside another one, except with three
-levels, where exactly the sections from step 4 have one: two levels is
-the whole budget here (`#` in the folder note = the part itself, the other files in the folder
-= one level below). The area folders `Front Matter`, `Main Matter` and `Back Matter` are grouping
-folders and do not count; a chapter folder inside `Main Matter` is where it belongs. **With
-three levels no file in the body holds a `##` any more**, in all three templates; with two
-levels exactly one does, the section from the table's third level (`Data Collection`,
-`Current State of Research`, `Data`).
+file of the same name, and **no file in the body holds a `##` any more**, in all three
+templates. A structure folder sits inside another one exactly where the template has its third
+level, the section from step 4 (`Data Collection`, `Current State of Research`, `Data`). The
+area folders `Front Matter`, `Main Matter` and `Back Matter` are grouping folders and do not
+count; a chapter folder inside `Main Matter` is where it belongs.
 
 **Folder depth is not document depth.** Files inside a folder may still use `##` and `###`
-for their own sub-structure; the level budget is the sum of both. The depth note after
-question 10 tells the user ("Folder depth and `#` lines add up").
+for their own sub-structure, and the levels of both add up. The skill writes none into the
+body, but the user may (`shared/headings.md`).
 
-**Do not tie the numbering depth to this answer.** The depth that matters comes from folders
-**plus** hashes, so a two-level user writing `###` reaches it too. Numbering is its own
-question, question 5.
+**Do not tie the numbering depth to the folders.** The depth that matters comes from folders
+**plus** hashes. Numbering is its own question, question 5.
 
-## Question 11 in detail — Ordering: variant A or B
+## Question 10 in detail — Ordering: variant A or B
 
 Obsitex converts the files in a set order. There are two ways to control it, and they lead
 to different file names — so the answer must be known before any file is written.
@@ -2113,7 +1894,7 @@ and above the two sketches, exactly as in the other mockup questions (see "Optio
 Send it first, as written, translated into the chat language, no dashes; the
 sketches stay exactly as they are, file names included.
 
-> *Question 11 of 12*
+> *Question 10 of 11*
 >
 > **How do you want to set the order of your files?**
 >
@@ -2195,11 +1976,11 @@ be fixed by hand, the other never.
 |---|---|---|
 | File names | no number prefixes — **except `00 Document Setup.md`**, which keeps its `00 ` | number prefixes in steps of ten, as the templates carry them |
 | Flexplorer | plugin files + seed `data.json`, then guided activation | not installed at all, no `data.json` |
-| Folder notes | on a yes to question 12: downloaded from its author, then guided activation | the same: it does not depend on the ordering |
+| Folder notes | on a yes to question 11: downloaded from its author, then guided activation | the same: it does not depend on the ordering |
 | Reordering | drag & drop in Obsidian | rename the file (see the renaming rules in the report) |
 
 In **variant A**, strip the leading `^\d+\s+` from every file and folder name after
-the splitting of question 10 — including the top-level folders (`Organisation`, `Manuscript`, `Research`, `Interviews`,
+splitting into folders — including the top-level folders (`Organisation`, `Manuscript`, `Research`, `Interviews`,
 `Data`, `Exports`) and the three area folders (`Front Matter`, `Main Matter`, `Back Matter`). The single
 exception is `00 Document Setup.md`: it must sort first even when the add-on is not running,
 because the converter reads its settings at the position where they stand. Mention this in
@@ -2212,14 +1993,14 @@ recognises the title file *by* that match, so both must be stripped together
 section — silently, with the chapter title landing on the wrong level. The trap is easy to
 hit, because the skill creates the folder and its file itself rather than copying them.
 
-## Question 12 in detail — Folder notes: ask, and recommend it clearly
+## Question 11 in detail — Folder notes: ask, and recommend it clearly
 
 The Obsidian plugin **Folder notes** shows a folder and its folder note as **one** entry. What
 it does and how it is installed: "Install the Folder notes plugin" below. This section is only
 about asking.
 
 **Why it is asked at all.** It is third-party code in the user's vault, and Obsidian itself asks
-before running such code. Flexplorer is a choice (question 11), so Folder notes is one too.
+before running such code. Flexplorer is a choice (question 10), so Folder notes is one too.
 Without it nothing breaks and the PDF is the same. Only the file list shows every chapter
 folder with a second entry of the same name inside it.
 
@@ -2227,7 +2008,7 @@ folder with a second entry of the same name inside it.
 has just chosen: the chapter looks like a folder *and* a file. That is the one view of the
 level rule the user sees every day.
 
-**Recommend it clearly, as strongly as variant A of question 11:** in the option label
+**Recommend it clearly, as strongly as variant A of question 10:** in the option label
 ("clearly recommended", in German "klar empfohlen") **and** in a sentence of the chat message
 ("I clearly recommend it"). The recommended option comes first. Still no automatic default: the
 user chooses.
@@ -2235,12 +2016,12 @@ user chooses.
 ### Intro text
 
 Send it first, as written, translated into the chat language. Send **one** of the two
-versions, the one that matches answer 3, whatever the answer to question 10 was: the text says
-"as soon as", so it fits a project without folders yet as well.
+versions, the one that matches answer 3. The text says "as soon as", so it fits every
+project, also one whose parts have no folders yet.
 
 *With chapters:*
 
-> *Question 12 of 12*
+> *Question 11 of 11*
 >
 > **Should a chapter folder show up as one entry?**
 >
@@ -2268,7 +2049,7 @@ versions, the one that matches answer 3, whatever the answer to question 10 was:
 
 *Without chapters:*
 
-> *Question 12 of 12*
+> *Question 11 of 11*
 >
 > **Should a section folder show up as one entry?**
 >
@@ -2330,10 +2111,11 @@ Reply with the letter.
 1. The project folders and their READMEs, unless the user opted out ("Question 9 in detail" →
    "What to build").
 2. Copy the template and adapt it (steps 1 and 2 below).
-3. Split it into folders for answer 10 ("Question 10 in detail" → "Building it by rule").
-4. File names for answer 11 (step 3 below).
+3. Split it into folders ("Splitting into folders — every heading is a file" → "Building it
+   by rule"). No answer decides this; it is the same for every project.
+4. File names for answer 10 (step 3 below).
 5. The add-ons that were chosen: "Install the Flexplorer plugin" with "Seed the Flexplorer
-   order" (variant A), "Install the Folder notes plugin" (a yes to question 12).
+   order" (variant A), "Install the Folder notes plugin" (a yes to question 11).
 6. "Wrap up", which ends with the offer of the project `AGENTS.md`.
 
 The steps for copying and adapting:
@@ -2394,7 +2176,7 @@ The steps for copying and adapting:
      recommended depth all its lines stay commented out.
 3. **File names according to the ordering variant:** in **B** keep the number prefixes of
    the templates; in **A** strip them. How, with its one exception and the chapter-folder
-   trap: "Question 11 in detail" → "What follows from the answer". `simple-thesis` ends with `100 Appendix.md`: Obsitex
+   trap: "Question 10 in detail" → "What follows from the answer". `simple-thesis` ends with `100 Appendix.md`: Obsitex
    sorts numbers naturally, so `100` follows `90` (a plain `ls` shows it after `10`; that is
    the listing, not the document).
 
@@ -2647,8 +2429,8 @@ Obsitex uses the Obsidian plugin **Folder notes** by Lost Paul. It shows a folde
 folder note as **one** entry, with everything in the folder indented below it, which is
 exactly how the converter assigns levels (`shared/headings.md`). Its "Sync folder name"
 renames folder and folder note together and so guards the one silent trap of that rule. It is
-installed when the user answers **yes to question 12**, in both ordering variants. On a no,
-skip this whole section (see "Question 12 in detail").
+installed when the user answers **yes to question 11**, in both ordering variants. On a no,
+skip this whole section (see "Question 11 in detail").
 
 **Download it from its author. Never bundle it.** Folder notes is AGPL-3.0. Shipping its
 `main.js` from this repository would oblige us to keep its source available; downloading it
@@ -2698,9 +2480,9 @@ user flips a switch; written beforehand, it saves them those switches. **Write i
 add-ons, as the last thing under `.obsidian`**, naming exactly the add-ons you installed:
 
 ```
-["flexplorer","folder-notes"]     variant A and a yes to question 12
-["flexplorer"]                    variant A, no to question 12
-["folder-notes"]                  variant B, yes to question 12
+["flexplorer","folder-notes"]     variant A and a yes to question 11
+["flexplorer"]                    variant A, no to question 11
+["folder-notes"]                  variant B, yes to question 11
 ```
 
 Nothing installed (variant B and a no): no file. One line, no spaces, as Obsidian writes it.
@@ -2730,6 +2512,12 @@ Report to the user, in the chat language:
 
 - The created file tree, **one line of purpose per folder**, naming the two terms again:
   which one is the project folder, which one is the manuscript.
+- **How the manuscript is split, in these two sentences**, in the chat language, right under
+  the tree: *"Every heading is a note of its own. A heading with parts of its own is a folder,
+  and its note lies inside it as the folder note."* German: *„Jede Überschrift ist eine eigene
+  Notiz. Eine Überschrift mit eigenen Teilen ist ein Ordner, und ihre Notiz liegt darin als
+  Folder Note.“* Then one sentence that the assistant builds a new level the same way when they
+  ask. Nothing more: the remark in the folder note `Introduction` explains the rest.
 - **`professional-thesis` only: the three areas, in two or three plain sentences.** The
   manuscript is split into front matter (everything before the first chapter), main matter
   (the actual work, from the introduction to the conclusion) and back matter (bibliography and
@@ -2786,7 +2574,7 @@ Projektordner      ← Obsidian opens this (vault)
   installed): walk the user through it as "Switching the add-ons on — guide, then confirm"
   describes, with the sketch, the one click in Obsidian's trust dialog, what they will see, the
   fallback for the restricted mode, and the follow-up for each add-on. If the Folder notes download failed, say that instead, with the way to install it by
-  hand (see "Install the Folder notes plugin", step 4). **If the user said no to question 12,**
+  hand (see "Install the Folder notes plugin", step 4). **If the user said no to question 11,**
   say one sentence only: it can be added later, in Obsidian under Settings → Community
   plugins → Browse → "Folder notes" by Lost Paul, or by asking the assistant.
 - **Variant A only — where the order lives:** the seed file written next to the plugin now
@@ -2838,13 +2626,14 @@ Projektordner      ← Obsidian opens this (vault)
 ## Switching the add-ons on — guide, then confirm
 
 **Which add-ons:** Flexplorer in variant A, Folder notes whenever it was installed (a yes to
-question 12), in both variants. Nothing installed, nothing to switch on: skip this section.
+question 11), in both variants. Nothing installed, nothing to switch on: skip this section.
 **When:** in the wrap-up report, after every file is written (see "Wrap up").
 
-**Folder notes also with one level, when no folder exists yet.** The plugin stays off until
-the user switches it on, and on the day a section grows into a folder it must already be
+**Folder notes always gets its steps, also where few folders exist yet.** The plugin stays off
+until the user switches it on, and on the day a section grows into a folder it must already be
 running; nobody will tell them then. "Nothing to show yet" is therefore no reason to leave the
-steps out (measured 30.09.2026: a one-level run did exactly that).
+steps out (measured 30.09.2026: a run without folders, back when the user could choose one file
+per part, did exactly that).
 
 The clicks themselves are the user's — you have no access to Obsidian's UI, only to the
 files. Walk them through it in the chat, in their language. Because the plugin list is written
@@ -2943,9 +2732,9 @@ things follow, and the second is the one that bites.
    project folder or anywhere above it. A `CLAUDE.md` in the project folder therefore gets a
    line that imports `AGENTS.md`; the folders above are never looked at. See "Never overwrite
    an existing `AGENTS.md` or `CLAUDE.md`" below.
-2. **A file tree shows a state, never a rule.** A later session sees flat files and cannot
-   tell "deliberately flat" from "nobody has tidied up yet". It helpfully creates a subfolder
-   and breaks a decision it never saw.
+2. **A file tree shows a state, never a rule.** A later session sees numbers in front of the
+   file names and cannot tell "chosen on purpose, the numbers carry the order" from "left over
+   from the template". It helpfully strips them and breaks a decision it never saw.
 
 So offer to write one, and **recommend it clearly**. **Offer, never write it silently** — a
 permanent control file in someone's own vault is an intervention. It is asked for at the very
@@ -2955,8 +2744,8 @@ bigger one. The wording, translated into the chat language:
 
 > Last, I clearly recommend one more file: `AGENTS.md` in the project folder. Your AI
 > assistant reads it first whenever a new chat starts in this folder. It does two things:
-> - **Every new chat knows the key facts of your work:** its structure, its levels, its order,
->   and what we decided today.
+> - **Every new chat knows the key facts of your work:** its structure, its order, and what we
+>   decided today.
 > - **Every new chat knows that I am here as your Obsitex assistant.** So you get the right
 >   formatting even when you do not ask for it explicitly.
 >
@@ -2967,8 +2756,8 @@ German chat:
 
 > Zum Schluss empfehle ich dir klar die Datei `AGENTS.md` im Projektordner. Dein
 > KI-Assistent liest sie bei jedem neuen Chat in diesem Ordner zuerst. Sie sorgt für zwei Dinge:
-> - **Jeder neue Chat kennt die Eckwerte deiner Arbeit:** Aufbau, Ebenen, Reihenfolge und was
->   wir heute entschieden haben.
+> - **Jeder neue Chat kennt die Eckwerte deiner Arbeit:** Aufbau, Reihenfolge und was wir heute
+>   entschieden haben.
 > - **Jeder neue Chat weiß, dass es mich als Obsitex-Assistenten gibt.** So bekommst du die
 >   richtige Formatierung, auch wenn du nicht ausdrücklich danach fragst.
 >
@@ -2990,7 +2779,7 @@ and only two of them belong in the file:
 | Sort | Examples | In the file? |
 |---|---|---|
 | Stands in `00 Document Setup.md` | document language, `documentLevelIndex`, numbering and contents depth, cover data | **no** — a pointer only |
-| Measurable on disk | ordering variant, folder depth, manuscript name, scaffold yes/no | yes, **with a date** |
+| Measurable on disk | ordering variant, manuscript name, scaffold yes/no | yes, **with a date** |
 | Nowhere readable | chat language, the *intention* behind a choice | yes, it cannot go stale |
 | The conventions themselves | how to write a table, quotation marks, line breaks | **never** — the Obsitex skills carry those and can be updated, this file cannot |
 
@@ -3016,7 +2805,6 @@ obsitex-manuscript: Manuskript
 obsitex-template: professional-thesis
 obsitex-ordering: A
 obsitex-scaffold: true
-obsitex-levels: 3
 obsitex-chat-language: de
 obsitex-created: 2026-09-03
 ---
@@ -3028,21 +2816,13 @@ obsitex-created: 2026-09-03
 | `obsitex-template` | `professional-thesis`, `simple-thesis`, `academic-paper` |
 | `obsitex-ordering` | `A` (Flexplorer carries the order) or `B` (number prefixes carry it) |
 | `obsitex-scaffold` | `true` with the project folders, `false` with the opt-out |
-| `obsitex-levels` | the answer to question 10, **counted exactly as its sketches count**: `1` one file per chapter (B), `2` a folder per chapter (A), `3` three levels (C). A grouping folder (`Front Matter`, `Main Matter`, `Back Matter`) is **never** a level |
 | `obsitex-chat-language` | the language the user works in, which is also the language of the folder names |
 | `obsitex-created` | the date of this run |
 
-**`obsitex-levels` uses the scale of question 10 and no other.** The user chose a number of
-*levels* in question 10 (A two, B one, C three). Counting folders on disk gives a
-different number for the same answer (option A has one folder on the path but two *levels*;
-option B has no folder and is level 1). Two scales for one key make the check below fire on a
-vault that is exactly as agreed. **How to measure it on disk:** take the deepest Markdown file,
-count the folders above it that have a folder note (a file with the folder's own name inside),
-then add one. A folder note does not count its own folder. Grouping folders (`Front Matter`,
-`Main Matter`, `Back Matter`) have no folder note, so they never count. That is exactly how
-Obsitex itself finds the level.
-`Einleitung.md` → 1 · `Einleitung/Einleitung.md` → 1 · `Einleitung/Motivation.md` → 2 ·
-`Main Matter/Einleitung/Motivation.md` → 2 · `Einleitung/Motivation/Hintergrund.md` → 3.
+**No `obsitex-levels` any more (since v1.98.0).** It recorded the answer to the splitting
+question, which is gone: every project follows the same rule, and a rule is a convention, so
+it stays in the skills, never in this file. Never write the key. Projects set up earlier still
+carry it; the assistant ignores it (`obsitex-assistant/SKILL.md`, "The project `AGENTS.md`").
 
 ### The body — six to ten lines, in the chat language
 
@@ -3057,8 +2837,8 @@ teach:
 4. For anything about formatting there is the Obsitex skill `obsitex-assistant`. Use it
    instead of guessing.
 5. The intention behind the structure decisions, in one sentence each, and only where there
-   was one. *"The user deliberately chose no subfolders."* Skip a decision that was just the
-   default.
+   was one. *"The user chose no project folders on purpose: the manuscript lives in a vault
+   they already use."* Skip a decision that was just the default.
 6. **When chat and document language differ: which names are in which language, exactly.**
    The project folders, the manuscript folder, the READMEs, the remarks and this file are in
    the chat language. The file and folder names inside the manuscript are **not**. Look at
@@ -3067,17 +2847,10 @@ teach:
    an English name, and a later session would have taken that as true.
 7. **The ranking, verbatim in meaning:** if this file and the disk disagree, the disk wins.
    This file says what was agreed once, not what is true now.
-8. **The check, with its trigger:** *before you create a file or a folder inside the
-   manuscript, count its levels on disk (deepest file, then the folders above it that hold a
-   file with their own name, plus one; a file with its folder's name does not count its own
-   folder). If that differs from
-   `obsitex-levels`, ask before writing, and update this file with the answer.* Write the
-   counting rule into the file in these plain words, because the next session reads this
-   file, not the skill.
 
-Point 8 needs the trigger. Without it the check either never happens or happens on every
-question about a table, and both are wrong: the ordering and the depth matter when something
-is **created**, not when something is explained.
+Until v1.98.0 there was an eighth point: count the levels on disk before creating a file and
+ask when the count differs from `obsitex-levels`. It is gone with the key. Never write it: a
+new level is the normal case now, and the sentence would make every later session ask.
 
 ### Never overwrite an existing `AGENTS.md` or `CLAUDE.md`
 
