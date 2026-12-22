@@ -72,7 +72,7 @@ Read the matching file **when the topic comes up** — not in advance. Each is s
 | Heading levels, folders, depth, unnumbered headings | `headings.md` |
 | Wikilinks, cross-references, external URLs | `links.md` |
 | Emphasis, line breaks, the backtick trap | `text-formatting.md` |
-| Formulas: typed symbols in a formula (warning 92310), `$` in prices, display formulas over several lines, numbers with `\tag`, a `$$` never closed (warning 92320), turning text into a formula | `maths.md` |
+| Formulas: typed symbols in a formula (warning 92310), `$` in prices, display formulas over several lines, numbers with `\tag`, a `$$` never closed (warning 92320), struck-out terms and chemistry (`\cancel`, `\ce`), turning text into a formula | `maths.md` |
 | Citing, quoting, the `.bib` embed | `bibliography.md` |
 | Footnotes and their numbering | `footnotes.md` |
 | Quotation marks, nesting, the apostrophe | `quotation-marks.md` |

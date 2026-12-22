@@ -44,7 +44,8 @@ reason paragraphs must be written as one line. See `obsitex-conventions.md`.
 ## Maths
 
 Formulas have their own file since 22.12.2026: `maths.md` (typed symbols inside a formula,
-`$` in prices, turning text into a formula).
+`$` in prices, display formulas over several lines and their numbers, struck-out terms and
+chemistry with `\cancel` and `\ce`, turning text into a formula).
 
 ## The backtick trap — read this before using backticks
 
