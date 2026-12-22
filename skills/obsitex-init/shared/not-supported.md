@@ -48,9 +48,10 @@ about a thousand typed symbols with their command, Greek letters, `≤`, `₂` a
 letters among them. A symbol it cannot translate is reported in the conversion result
 (`maths.md`). The table above is about running text.
 
-The formula cases that still stop the build (`\cancel`, `\ce`) and what to write instead:
-`maths.md`, "Not supported in formulas yet". A display formula over several lines works since
-the app of 22.12.2026 (`maths.md`, "Display formulas").
+`\cancel` and `\ce` work since the templates of the skills 1.99.6 load their packages; a vault
+made before that needs two lines in its preamble (`maths.md`, "Struck-out terms and chemistry").
+A display formula over several lines works since the app of 22.12.2026 (`maths.md`, "Display
+formulas").
 
 ## Setext headings
 

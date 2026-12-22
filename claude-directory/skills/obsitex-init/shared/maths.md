@@ -1,8 +1,8 @@
 # Maths
 
 Formulas: what reaches LaTeX, typed symbols inside a formula, `$` in prices, display formulas
-(`$$`, also over several lines, numbers), what is not supported yet, and turning text into a
-formula.
+(`$$`, also over several lines, numbers), struck-out terms and chemistry (`\cancel`, `\ce`), and
+turning text into a formula.
 
 > The general rules are in `obsitex-conventions.md`. This file gives the details. The backtick
 > trap, which also bites formulas written in backticks, is in `text-formatting.md`.
@@ -85,19 +85,23 @@ line of the opening `$$`. The fix is in the note: close the formula with `$$` at
 last line, or on a line of its own. Words after the closing `$$` on the same line keep it from
 closing (`$$ where x is …` does not close): put them on the next line.
 
-## Not supported in formulas yet
+## Struck-out terms and chemistry (`\cancel`, `\ce`)
 
-Obsidian shows both of these right. The PDF does not. Measured 22.12.2026 with the preamble of
-the templates:
+Since the Obsitex skills 1.99.6 (22.12.2026) the preamble of every template loads two more
+packages. Both commands then work in Obsidian and in the PDF:
 
-| Written | What happens | Write instead |
+| Write | Shows | Line in the preamble |
 |---|---|---|
-| `\cancel{x}` | the build stops: `Undefined control sequence` | add `\usepackage{cancel}` to the preamble |
-| `\ce{H2O}` (chemistry) | the build stops: `Undefined control sequence` | `$\mathrm{H_2O}$`, which needs no package; or add `\usepackage[version=4]{mhchem}` to the preamble |
+| `$\frac{\cancel{2}x}{\cancel{2}y}$`, also `\bcancel`, `\xcancel`, `\cancelto{0}{x}` | the term struck out | `\usepackage{cancel} % strike out a term in a formula: \cancel{x}` |
+| `$\ce{H2SO4}$`, `$\ce{SO4^2-}$`, `$\ce{2H2 + O2 -> 2H2O}$`, `$\ce{N2 + 3H2 <=> 2NH3}$` | chemical formula, ion, reaction arrow | `\usepackage[version=4]{mhchem} % chemical formulas and reactions: \ce{H2O}` |
 
-- A package goes into the `latex-preamble` block of `00 Document Setup.md`, with a `%` comment
-  saying what it is for, and you tell the user (`obsitex-conventions.md`, "Never add a package
-  silently"). Build PDF and Overleaf both have `cancel` and `mhchem`.
+- **A vault made before 1.99.6 lacks these lines.** There `\cancel` or `\ce` stops the build
+  (`Undefined control sequence`). Before you write one, look in the `latex-preamble` block of
+  `00 Document Setup.md`. If the line is missing, add it right after the `esint` line, exactly as
+  in the table, and tell the user (`obsitex-conventions.md`, "Never add a package silently").
+- Write the arrows the way mhchem expects them, for example `->` and `<=>`.
+- Measured 22.12.2026: a document that does not use the two commands comes out the same with the
+  packages, page for page. Build PDF and Overleaf have both packages.
 
 ## Turning text into a formula, by request
 
@@ -108,7 +112,7 @@ described in words ("the fourth root of x plus one"). Write it so it shows right
 
 | What it is | Write | Why |
 |---|---|---|
-| Chemical formula | `$\mathrm{H_2O}$`, `$\mathrm{CO_2}$` | `\mathrm` keeps the letters upright; plain `$H_2O$` sets them slanted like variables |
+| Chemical formula | `$\mathrm{H_2O}$`, `$\mathrm{CO_2}$` | `\mathrm` keeps the letters upright; plain `$H_2O$` sets them slanted like variables. It works in every vault; where the preamble loads mhchem, `$\ce{H2O}$` is shorter ("Struck-out terms and chemistry") |
 | Unit | `m$^2$`, `m$^3$` | only the exponent is a formula, the unit stays text |
 | Power of ten | `10$^6$`, `10$^{-3}$`, `2.5 $\times$ 10$^{6}$` | more than one character after `^` or `_` needs braces |
 | Variable with an index | `$x_1$`, `$x_n$` | slanted is right for variables |

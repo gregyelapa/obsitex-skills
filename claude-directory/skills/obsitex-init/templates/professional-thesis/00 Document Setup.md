@@ -39,6 +39,8 @@ chapters, with a front matter (roman page numbers) and a main matter (arabic).
 \usepackage{amssymb} % additional math symbols
 \usepackage{bm} % bold math symbols
 \usepackage{esint} % extended integral signs
+\usepackage{cancel} % strike out a term in a formula: \cancel{x}
+\usepackage[version=4]{mhchem} % chemical formulas and reactions: \ce{H2O}
 \usepackage{pifont} % dingbat and symbol characters
 \usepackage{textcomp} % additional text symbols
 % --- Inline formatting (required by the Obsitex converter) ---
