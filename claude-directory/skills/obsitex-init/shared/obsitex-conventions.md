@@ -71,7 +71,8 @@ Read the matching file **when the topic comes up** — not in advance. Each is s
 | Embedding whole PDF documents, page orientation, saving a PDF dropped into the chat | `pdf-embeds.md` |
 | Heading levels, folders, depth, unnumbered headings | `headings.md` |
 | Wikilinks, cross-references, external URLs | `links.md` |
-| Emphasis, line breaks, maths, the backtick trap | `text-formatting.md` |
+| Emphasis, line breaks, the backtick trap | `text-formatting.md` |
+| Formulas: typed symbols in a formula (warning 92310), `$` in prices, turning text into a formula | `maths.md` |
 | Citing, quoting, the `.bib` embed | `bibliography.md` |
 | Footnotes and their numbering | `footnotes.md` |
 | Quotation marks, nesting, the apostrophe | `quotation-marks.md` |
@@ -254,6 +255,7 @@ These are the dangerous ones: Obsidian renders them, the PDF does not. Nothing w
 | `[Text][id]` with `[id]: url` | the link markup **plus** the definition line as a paragraph |
 | `<https://example.com>` | the link works, but the angle brackets stay visible |
 | `*italic **bold** italic*` (nested emphasis) | unreliable — avoid |
+| `$$` alone on a line, the formula below, `$$` again | the formula as plain text, `$$` included |
 
 `<br>` is the one exception: it works **inside a table cell** and nowhere else, in every
 table since 23.10.2026 (`tables.md`, "Line breaks inside a cell").
@@ -346,12 +348,14 @@ What must hold without looking anything up:
 
 ## Inline formatting
 
-Details, maths, the `$`-in-prices rule and what is not supported: `text-formatting.md`.
+Details and what is not supported: `text-formatting.md`. Formulas and the `$`-in-prices rule:
+`maths.md`.
 
 - `**bold**`, `*italic*`, `***bold italic***`, `<u>underline</u>`, `==highlight==`,
   `~~strikethrough~~` — all packages are in the standard preamble
 - `_underscore emphasis_` only at word boundaries (snake_case stays literal)
-- Math `$…$` / `$$…$$` is passed through untouched
+- Math `$…$` / `$$…$$` reaches LaTeX as written; only typed symbols such as `μ`, `≤`, `²`
+  become their command (`maths.md`)
 - Straight quotes `"…"` are converted to typographic quotes per the DDS settings
 - **Trap — inline backticks are raw LaTeX, not monospace.** Their content reaches the output
   unescaped. That is how a LaTeX command gets into a cell — and why `` `snake_case` `` or

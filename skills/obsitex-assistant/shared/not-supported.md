@@ -14,7 +14,7 @@ printed as visible text — `H<sub>2</sub>O` appears literally in the PDF.
 
 | Written | Write instead |
 |---|---|
-| `H<sub>2</sub>O` | `$\mathrm{H_2O}$` (a formula, `text-formatting.md`) |
+| `H<sub>2</sub>O` | `$\mathrm{H_2O}$` (a formula, `maths.md`) |
 | `m<sup>2</sup>` | `m$^2$` |
 | `<b>`, `<i>` | `**bold**`, `*italic*` |
 | `<mark>` | `==highlight==` |
@@ -23,7 +23,7 @@ printed as visible text — `H<sub>2</sub>O` appears literally in the PDF.
 
 Subscripts and superscripts are the painful ones: Markdown has **no** other syntax for them,
 and a scientific thesis cannot avoid them: formulas, units, exponents. **A formula is the
-answer** (`text-formatting.md`, "Turning text into a formula"): it shows right in Obsidian and in
+answer** (`maths.md`, "Turning text into a formula"): it shows right in Obsidian and in
 the PDF and needs no preamble change. The backtick form `` `\textsubscript{2}` `` works in the
 PDF too, but Obsidian shows it as code.
 
@@ -42,6 +42,25 @@ gone (measured 25.10.2026):
 
 Write them as a formula (`$\mathrm{H_2O}$`, `10$^6$`, `$\alpha$`, `$\le$`). The check before
 converting reports them under special characters.
+
+**Inside a formula this is solved** (since 22.12.2026): in `$…$` and `$$…$$` Obsitex replaces
+about a thousand typed symbols with their command, Greek letters, `≤`, `₂` and Word's formula
+letters among them. A symbol it cannot translate is reported in the conversion result
+(`maths.md`). The table above is about running text.
+
+## A display formula over several lines
+
+```
+$$
+a = b + c
+$$
+```
+
+Obsidian shows a formula. The PDF prints the three lines as plain text, `$$` included, and
+nothing warns (measured 22.12.2026). Write the whole formula on one line: `$$a = b + c$$`. A
+formula with several lines takes `aligned`, still on one line. The formula cases that stop the
+build (`align`, `\tag`, `\cancel`, `\ce`) and what to write instead: `maths.md`, "Not supported
+in formulas yet".
 
 ## Setext headings
 
