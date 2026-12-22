@@ -48,19 +48,9 @@ about a thousand typed symbols with their command, Greek letters, `≤`, `₂` a
 letters among them. A symbol it cannot translate is reported in the conversion result
 (`maths.md`). The table above is about running text.
 
-## A display formula over several lines
-
-```
-$$
-a = b + c
-$$
-```
-
-Obsidian shows a formula. The PDF prints the three lines as plain text, `$$` included, and
-nothing warns (measured 22.12.2026). Write the whole formula on one line: `$$a = b + c$$`. A
-formula with several lines takes `aligned`, still on one line. The formula cases that stop the
-build (`align`, `\tag`, `\cancel`, `\ce`) and what to write instead: `maths.md`, "Not supported
-in formulas yet".
+The formula cases that still stop the build (`\cancel`, `\ce`) and what to write instead:
+`maths.md`, "Not supported in formulas yet". A display formula over several lines works since
+the app of 22.12.2026 (`maths.md`, "Display formulas").
 
 ## Setext headings
 

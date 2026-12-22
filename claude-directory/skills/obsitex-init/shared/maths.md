@@ -1,15 +1,16 @@
 # Maths
 
-Formulas: what reaches LaTeX, typed symbols inside a formula, `$` in prices, what is not
-supported yet, and turning text into a formula.
+Formulas: what reaches LaTeX, typed symbols inside a formula, `$` in prices, display formulas
+(`$$`, also over several lines, numbers), what is not supported yet, and turning text into a
+formula.
 
 > The general rules are in `obsitex-conventions.md`. This file gives the details. The backtick
 > trap, which also bites formulas written in backticks, is in `text-formatting.md`.
 
 ## What reaches LaTeX
 
-`$…$` inline and `$$…$$` display (on one line, see "Not supported in formulas yet") go to LaTeX
-as written: Obsidian maths *is* LaTeX. One
+`$…$` inline and `$$…$$` display go to LaTeX as written: Obsidian maths *is* LaTeX. Only the
+frame of a display formula changes (`\[ … \]`, see "Display formulas"). One
 exception: **a typed symbol inside a formula becomes its LaTeX command** (since 22.12.2026,
 about a thousand symbols). `$μ ≤ 5$` reaches LaTeX as `$\mu \leq 5$`, `$x²$` as `$x^{2}$`,
 `$x ∈ ℝ$` as `$x \in \mathbb{R}$`. Before, pdflatex stopped at the first such symbol and Build
@@ -45,21 +46,55 @@ A formula also ends at the end of the line at the latest. "costs $5, plus $10" s
 text because of rule 3. **Obsitex behaves exactly like Obsidian here:** what the author sees
 as a formula in the preview becomes one in the PDF. To be certain, write `\$`.
 
+## Display formulas
+
+A display formula stands centred on a line of its own. Since the Obsitex app of 22.12.2026 (N127)
+the PDF shows it the way Obsidian does, in every way Obsidian accepts it:
+
+```
+$$
+a = b + c
+$$
+```
+
+- `$$` on a line of its own, the formula below, `$$` again: the usual way, and the one Obsidian's
+  own command for a math block writes. Text may also stand on the `$$` lines (`$$a = b` on the
+  first line, `c = d$$` on the last), and the whole formula may stand on one line.
+- A blank line inside the formula does not end it. No blank line is needed before or after it.
+  Without one, the text after the formula goes on in the same paragraph, as in Obsidian.
+- It works in a list item (the formula lines indented like the item's text), in a quote and in a
+  callout (every line starts with `>`).
+- **A number:** `\tag{1}` at the end of the formula prints (1) at the right margin, in the PDF and
+  in Obsidian. Add `\label{eq:name}` behind it, and `` `\cref{eq:name}` `` in the text prints
+  "Equation (1)" (measured 22.12.2026). A `[[link]]` cannot point at a formula.
+- **An environment inside `$$` works:** `align`, `gather`, `equation`, `multline`, `flalign`,
+  `alignat`, each also with `*`. The formula must be nothing but that one environment. **The PDF
+  numbers the lines of `align`, `gather`, `equation` and the others without `*`; Obsidian shows no
+  numbers.** With `*` there are none in the PDF either. Say so when you write one, and ask
+  whether the user wants numbers. `aligned` and `split` give one block without a number in both.
+- `\tag{1}` and a numbered environment do not count together: the first `align` line is (1) as
+  well. Use one way of numbering per document.
+- In a table cell a `$$` formula comes out in display size inside the line. `\tag` and the
+  environments above do not work there.
+
+**Warning 92320: "A line opens a formula with $$ and no line below closes it -> the PDF prints
+these lines as text".** A line that starts with `$$` and holds no second `$$` opens a formula.
+It ends at the first line below that ends with `$$`. Here none follows: Obsidian shows the rest
+of the note as one formula, and the PDF prints the lines as plain text. The message names the
+line of the opening `$$`. The fix is in the note: close the formula with `$$` at the end of its
+last line, or on a line of its own. Words after the closing `$$` on the same line keep it from
+closing (`$$ where x is …` does not close): put them on the next line.
+
 ## Not supported in formulas yet
 
-Obsidian shows all of these right. The PDF does not. Measured 22.12.2026 with the preamble of
+Obsidian shows both of these right. The PDF does not. Measured 22.12.2026 with the preamble of
 the templates:
 
 | Written | What happens | Write instead |
 |---|---|---|
-| `$$` on a line of its own, the formula on the lines below, `$$` again (the usual way in Obsidian) | **no error, no warning**: the PDF prints `$$`, the formula and `$$` as plain text | the whole formula on **one** line: `$$a = b + c$$` |
-| `\begin{align}…\end{align}` inside `$$` | the build stops: `Erroneous nesting of equation structures` | `aligned` instead of `align`, all on one line: `$$\begin{aligned} a &= b + c \\ d &= e \end{aligned}$$` |
-| a number with `\tag{1}` | the build stops: `\tag not allowed here` | a ` ```latex ` block holding `\begin{equation}`, the formula with `\label{eq:name}`, and `\end{equation}`. It gets a number, and `` `\cref{eq:name}` `` in the text prints "Equation (1)". Obsidian shows the block as code: say so |
 | `\cancel{x}` | the build stops: `Undefined control sequence` | add `\usepackage{cancel}` to the preamble |
 | `\ce{H2O}` (chemistry) | the build stops: `Undefined control sequence` | `$\mathrm{H_2O}$`, which needs no package; or add `\usepackage[version=4]{mhchem}` to the preamble |
 
-- **The first row is the dangerous one**, because nothing reports it. Before converting, look
-  for lines that hold nothing but `$$`: each one is this case. Join the formula into one line.
 - A package goes into the `latex-preamble` block of `00 Document Setup.md`, with a `%` comment
   saying what it is for, and you tell the user (`obsitex-conventions.md`, "Never add a package
   silently"). Build PDF and Overleaf both have `cancel` and `mhchem`.
@@ -93,8 +128,8 @@ described in words ("the fourth root of x plus one"). Write it so it shows right
 - `±`, `×`, `°`, `²`, `³` typed as text come out right. Inside a formula Obsitex translates
   `±`, `×`, `²`, `³` itself, but not `°`: write `^{\circ}`.
 - The `$` rules above apply: no space after the opening `$` or before the closing one.
-- A formula on its own line gets **no number** like "(1)", and a link cannot point at it. Only a
-  ` ```latex ` block gives a number ("Not supported in formulas yet").
+- A formula on its own line gets **no number** like "(1)" unless you add `\tag{1}`, and only
+  `` `\cref{…}` `` can point at it ("Display formulas").
 
 Obsidian shows the formula set when the cursor is outside it, and the LaTeX while the cursor is
 in it. The backtick form `` H`\textsubscript{2}`O `` also comes out right in the PDF, but Obsidian

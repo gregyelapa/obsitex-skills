@@ -15,7 +15,9 @@ They decide what LaTeX the converter emits.
 
 There are **22 fields**, and the block in `00 Document Setup.md` names every one of them (why:
 `obsitex-conventions.md`, "Above the first block stands the app's own setting"). All three
-templates agree on every one of them except `documentClass` and `documentLevelIndex`.
+templates agree on every one of them except `documentClass` and `documentLevelIndex`. Since
+22.12.2026 the app warns when the first block of the document leaves one out, or when the vault
+has no block at all (warning 92840, see "When the app reports a ```dds block" below).
 
 ## Document class
 
@@ -180,7 +182,8 @@ affect `\enquote{}` — that takes its characters from the babel language.
 Since 21.12.2026 the app checks every ` ```dds ` block while it converts, and reports each
 problem in its result banner ("things worth a look") with the note and the line, for example
 `00 Document Setup.md (line 14)`. The message names the cause and the fix. If the user pastes
-one, open the note at that line and fix the block there.
+one, open the note at that line and fix the block there. Since 22.12.2026 it also checks whether
+the first block names all 22 fields (92840, its own section below the table).
 
 | Warning | What the block has | What happens | Fix |
 |---|---|---|---|
@@ -189,6 +192,7 @@ one, open the note at that line and fix the block there.
 | 92820 | a name that is not one of the 22 fields (`tableAlign`, `TableAlignment`) | that entry has no effect | the exact name from this file. Names are case sensitive |
 | 92825 | a value of the wrong kind: `"false"` in quotation marks, `null`, a number in quotation marks, a list that is not 7 texts, `documentLevelIndex` outside 0 to 5 | that entry is left out, the value from before still applies | `true` and `false` without quotation marks, texts in quotation marks, the kinds in the tables above |
 | 92830 | a LaTeX command with one backslash whose first letter is b, f, n, r or t (`\newpage`, `\bigskip`, `\textit`, `\footnote`, `\renewcommand`). That is valid JSON, but backslash and letter turn into a control character | that entry is left out, the value from before still applies | write the backslash twice |
+| 92840 | the **first** block of the document leaves out some of the 22 fields, or the vault has no block at all | those fields take the value saved in the user's browser | see "92840" below |
 
 Two things to say out loud when you fix one:
 
@@ -200,6 +204,53 @@ Two things to say out loud when you fix one:
 Before 21.12.2026 none of this was reported. An invalid block vanished without a trace,
 `"true"` in quotation marks switched all headings off, and a few values stopped the conversion.
 A vault from before that date can show these warnings the first time it is converted again.
+
+### 92840: settings the vault leaves to the browser
+
+A field that no block sets takes the value the user saved in the browser (All Tools, Dynamic
+Document Settings), so the same vault gives a different PDF in another browser. Since 22.12.2026
+the app warns about it. It checks the **first** ` ```dds ` block of the document, wherever it
+stands, not the file name. A later block may set only a few fields; that is normal. It is a
+warning, the conversion goes on. The user sees one of two sentences.
+
+**The vault has no block at all.** No place in the banner; the sentence names the first note:
+
+> Your vault has no ```dds block -> all 22 document settings come from this browser, so another
+> browser can give a different PDF. To keep them in your vault: in Tools, open Dynamic Document
+> Settings, click Copy all, and paste the block at the top of 01 Introduction.md.
+
+**The first block leaves fields out.** The place is the line of its opening ` ```dds `, for
+example `00 Document Setup.md (line 12)`. With one missing field the sentence says "leaves out 1
+… -> it comes … Add it to the block":
+
+> The first ```dds block leaves out 2 of the 22 document settings -> they come from this
+> browser, so another browser can give a different PDF. Add them to the block:
+> tableAlignment, crossReferenceCmdText. Tools, Dynamic Document Settings shows the value this
+> browser uses for each.
+
+How to fix it with the user:
+
+- **Fields left out: add exactly the names the message lists**, into that block, and touch
+  nothing else in it. The value that applied so far is the one in the user's browser; only the
+  user can read it (Tools, Dynamic Document Settings). Ask whether they ever changed a setting
+  there. If not, the app's own default applied. It equals the tables above except in three
+  fields: `documentClass` is `\documentclass[10pt]{article}`, `documentLevelIndex` is `1`,
+  `bibliographyBodyCmd` is `\printbibliography` without `[heading=none]` (compared 22.12.2026).
+  Write those values to keep the PDF as it is. Where you do not know the value, take the one from
+  the tables and say that this place in the PDF can change.
+- **No block at all: the user's own Copy all keeps the PDF exactly as it is**, because only the
+  browser knows its values. If they would rather you write it, write all 22 fields, as the first
+  thing in the first note the message names (below its properties). With the app's defaults (the
+  point above) the PDF stays the same for a user who never changed a setting there; with the
+  template values it can change. Then the warning is gone.
+- **A field with a misspelled name counts as missing.** The app then also shows 92820 for it,
+  with the right name. Fix the name, do not add the field a second time.
+- **A field with a wrong value counts as present.** 92825 or 92830 reports it; 92840 does not
+  list it.
+- **A first block that cannot be read (92810, 92815) gets no 92840.** Once it is fixed, the next
+  conversion may show 92840 for it.
+- Vaults from the templates and from `obsitex-init` set all 22 and never see it. A vault the
+  user built by hand, or one from before 08.12.2026, can.
 
 ## The placeholder names changed on 29.08.2026
 

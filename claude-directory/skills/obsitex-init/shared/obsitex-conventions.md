@@ -72,13 +72,13 @@ Read the matching file **when the topic comes up** — not in advance. Each is s
 | Heading levels, folders, depth, unnumbered headings | `headings.md` |
 | Wikilinks, cross-references, external URLs | `links.md` |
 | Emphasis, line breaks, the backtick trap | `text-formatting.md` |
-| Formulas: typed symbols in a formula (warning 92310), `$` in prices, turning text into a formula | `maths.md` |
+| Formulas: typed symbols in a formula (warning 92310), `$` in prices, display formulas over several lines, numbers with `\tag`, a `$$` never closed (warning 92320), turning text into a formula | `maths.md` |
 | Citing, quoting, the `.bib` embed | `bibliography.md` |
 | Footnotes and their numbering | `footnotes.md` |
 | Quotation marks, nesting, the apostrophe | `quotation-marks.md` |
 | Escaping, rules, dashes, emoji | `special-characters.md` |
 | The 22 document settings, field by field | `dds.md` |
-| A warning from the app about a ` ```dds ` block (92810 to 92830): what it means, how to fix the block | `dds.md` |
+| A warning from the app about a ` ```dds ` block (92810 to 92840): what it means, how to fix the block | `dds.md` |
 | A different font, the line spacing | `page-look.md` |
 | Constructs that silently go wrong, and what to write instead | `not-supported.md` |
 | A build error the user pasted from the app (a block starting `# Obsitex build error`): reading it, fixing it in the vault, what to say afterwards | `build-errors.md` |
@@ -215,9 +215,11 @@ line (warnings 92810 to 92830, `dds.md`).
 **Above the first block stands the app's own setting.** The user saves it in the browser (All
 Tools, Dynamic Document Settings), and it is the starting value of every field. That is why the
 block in `00 Document Setup.md` names **all 22 fields**: a field it leaves out takes the
-browser's value, so the same vault gives a different PDF in another browser, and nothing warns.
-Never remove a field from that block. When you write one for a project that has none, write all
-22 (`dds.md` lists them with the template values). The app's page does not show the vault's
+browser's value, so the same vault gives a different PDF in another browser. Since 22.12.2026 the
+app warns when the first block of the document leaves a field out, or when the vault has no
+block (warning 92840, `dds.md`). Never remove a field from that block. When you write one for a
+project that has none, write all 22 (`dds.md` lists them with the template values, and names the
+three fields where the app's own defaults differ). The app's page does not show the vault's
 values, and a conversion does not change it. Measured 08.12.2026.
 
 **Every LaTeX command inside a `dds` block needs TWO backslashes.** The block is JSON, and
@@ -255,7 +257,6 @@ These are the dangerous ones: Obsidian renders them, the PDF does not. Nothing w
 | `[Text][id]` with `[id]: url` | the link markup **plus** the definition line as a paragraph |
 | `<https://example.com>` | the link works, but the angle brackets stay visible |
 | `*italic **bold** italic*` (nested emphasis) | unreliable — avoid |
-| `$$` alone on a line, the formula below, `$$` again | the formula as plain text, `$$` included |
 
 `<br>` is the one exception: it works **inside a table cell** and nowhere else, in every
 table since 23.10.2026 (`tables.md`, "Line breaks inside a cell").
@@ -285,7 +286,8 @@ habit almost everywhere else, and nothing in the file will look wrong afterwards
 write or edit any body text, check that every paragraph is a single unbroken line.
 
 Where it does **not** matter: inside ` ```remark `, ` ```latex ` and ` ```dds ` blocks — wrap
-those freely for readability.
+those freely for readability. The same holds for the lines of a `$$` display formula
+(`maths.md`, "Display formulas"): no `\\` comes between them or next to the formula.
 
 **It matters in list items too** (measured 14.08.2026). A continued line without a list marker
 is appended to the item, but with a `\\` in front of it — the same forced break as in a
@@ -355,7 +357,7 @@ Details and what is not supported: `text-formatting.md`. Formulas and the `$`-in
   `~~strikethrough~~` — all packages are in the standard preamble
 - `_underscore emphasis_` only at word boundaries (snake_case stays literal)
 - Math `$…$` / `$$…$$` reaches LaTeX as written; only typed symbols such as `μ`, `≤`, `²`
-  become their command (`maths.md`)
+  become their command. A `$$` formula may span several lines (`maths.md`)
 - Straight quotes `"…"` are converted to typographic quotes per the DDS settings
 - **Trap — inline backticks are raw LaTeX, not monospace.** Their content reaches the output
   unescaped. That is how a LaTeX command gets into a cell — and why `` `snake_case` `` or
