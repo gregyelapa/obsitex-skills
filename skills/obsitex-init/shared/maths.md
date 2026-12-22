@@ -62,8 +62,10 @@ $$
   first line, `c = d$$` on the last), and the whole formula may stand on one line.
 - A blank line inside the formula does not end it. No blank line is needed before or after it.
   Without one, the text after the formula goes on in the same paragraph, as in Obsidian.
-- It works in a list item (the formula lines indented like the item's text), in a quote and in a
-  callout (every line starts with `>`).
+- It works in a list item: the formula lines indented like the item's text, **directly under the
+  item's line, with no blank line between**. With a blank line, the PDF ends the item there and
+  sets the formula outside the list (the same as an indented paragraph, `lists.md`, N100; measured
+  22.12.2026). It also works in a quote and in a callout (every line starts with `>`).
 - **A number:** `\tag{1}` at the end of the formula prints (1) at the right margin, in the PDF and
   in Obsidian. Add `\label{eq:name}` behind it, and `` `\cref{eq:name}` `` in the text prints
   "Equation (1)" (measured 22.12.2026). A `[[link]]` cannot point at a formula.
