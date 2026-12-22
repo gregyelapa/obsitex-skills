@@ -186,8 +186,8 @@ combinations, 0 errors; the layouts also through the converter with `dds` blocks
   the whole advantage over a raw ` ```latex ` block, which replaces the preview of the
   document itself with source code (see "What it produces").
 - **Note the doubled backslash.** The block is JSON, so `\includepdf` is written `\\includepdf`.
-  A single backslash is invalid JSON, and an invalid block is dropped without a word — the
-  old value simply stays in force.
+  With a single backslash the block is no valid JSON and is ignored as a whole, so the old
+  value stays in force. The app reports it (warning 92810, with the note and the line).
 - **What `landscape=true` does**, measured: the sheet stays A4, the page gets `/Rotate 90`.
   The reader shows that page turned, and on paper it is an A4 sheet read sideways. The rest of
   the thesis is untouched.

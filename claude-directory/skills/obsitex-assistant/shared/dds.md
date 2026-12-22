@@ -4,8 +4,10 @@ The Dynamic Document Settings live in a ` ```dds ` block, normally in `00 Docume
 They decide what LaTeX the converter emits.
 
 > **The values in the tables below are shown readable, with ONE backslash.** In the actual
-> JSON block every one of them is doubled (`"\\begin"`); a single backslash makes the JSON
-> invalid and the whole block is dropped without a warning. See `obsitex-conventions.md`.
+> JSON block every one of them is doubled (`"\\begin"`). With a single backslash the block is
+> either no valid JSON, or the command turns into a control character. The app reports both
+> (warnings 92810 and 92830, see "When the app reports a ```dds block" below). Why:
+> `obsitex-conventions.md`.
 
 > **How a `dds` block behaves** — patch not replacement, effective from its position on,
 > never retroactive — is in `obsitex-conventions.md`. This file is the catalogue: what each
@@ -172,6 +174,32 @@ These are the English defaults of all three templates. A German document gets `�
 
 The counting mechanism and its traps: `quotation-marks.md`. Note that these keys do **not**
 affect `\enquote{}` — that takes its characters from the babel language.
+
+## When the app reports a ```dds block
+
+Since 21.12.2026 the app checks every ` ```dds ` block while it converts, and reports each
+problem in its result banner ("things worth a look") with the note and the line, for example
+`00 Document Setup.md (line 14)`. The message names the cause and the fix. If the user pastes
+one, open the note at that line and fix the block there.
+
+| Warning | What the block has | What happens | Fix |
+|---|---|---|---|
+| 92810 | no valid JSON: a LaTeX command with one backslash (`\documentclass`), a line break or a tab inside a value, typographic `“ ”` or single `'` quotation marks, a comma after the last setting, no closing `}`, a `//` comment, an invisible special space copied from a web page, or nothing at all | the **whole block** is ignored | what the message says, at the line it names |
+| 92815 | no `{ }` around the settings: a list, a single value, or pairs without the brackets | the whole block is ignored | put the pairs in `{ }` |
+| 92820 | a name that is not one of the 22 fields (`tableAlign`, `TableAlignment`) | that entry has no effect | the exact name from this file. Names are case sensitive |
+| 92825 | a value of the wrong kind: `"false"` in quotation marks, `null`, a number in quotation marks, a list that is not 7 texts, `documentLevelIndex` outside 0 to 5 | that entry is left out, the value from before still applies | `true` and `false` without quotation marks, texts in quotation marks, the kinds in the tables above |
+| 92830 | a LaTeX command with one backslash whose first letter is b, f, n, r or t (`\newpage`, `\bigskip`, `\textit`, `\footnote`, `\renewcommand`). That is valid JSON, but backslash and letter turn into a control character | that entry is left out, the value from before still applies | write the backslash twice |
+
+Two things to say out loud when you fix one:
+
+- **A fixed 92810 or 92815 block applies as a whole from now on.** None of its values took
+  effect so far, so the PDF can change in several places at once, not only where the message
+  pointed.
+- **Every block is checked on its own.** Fix every block the banner names, not only the first.
+
+Before 21.12.2026 none of this was reported. An invalid block vanished without a trace,
+`"true"` in quotation marks switched all headings off, and a few values stopped the conversion.
+A vault from before that date can show these warnings the first time it is converted again.
 
 ## The placeholder names changed on 29.08.2026
 

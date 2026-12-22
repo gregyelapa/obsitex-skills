@@ -77,6 +77,7 @@ Read the matching file **when the topic comes up** — not in advance. Each is s
 | Quotation marks, nesting, the apostrophe | `quotation-marks.md` |
 | Escaping, rules, dashes, emoji | `special-characters.md` |
 | The 22 document settings, field by field | `dds.md` |
+| A warning from the app about a ` ```dds ` block (92810 to 92830): what it means, how to fix the block | `dds.md` |
 | A different font, the line spacing | `page-look.md` |
 | Constructs that silently go wrong, and what to write instead | `not-supported.md` |
 | A build error the user pasted from the app (a block starting `# Obsitex build error`): reading it, fixing it in the vault, what to say afterwards | `build-errors.md` |
@@ -204,9 +205,11 @@ When the user asks for something the plain syntax cannot express, there are thre
 
 **A `dds` block is a patch, not a replacement.** Write only the keys you change; the rest
 carries over from the state above. It takes effect from that position on and never
-retroactively — so put the value back afterwards, or everything below inherits the change.
+retroactively. So put the value back afterwards, or everything below inherits the change.
 Exception: `documentClass` cannot be changed mid-document (first block wins, warning 92870).
-Invalid JSON leaves the state untouched.
+A block that is no valid JSON is ignored as a whole, and an entry with an unknown name or a
+value of the wrong kind is left out on its own. The app reports both with the note and the
+line (warnings 92810 to 92830, `dds.md`).
 
 **Above the first block stands the app's own setting.** The user saves it in the browser (All
 Tools, Dynamic Document Settings), and it is the starting value of every field. That is why the
@@ -217,10 +220,15 @@ Never remove a field from that block. When you write one for a project that has 
 values, and a conversion does not change it. Measured 08.12.2026.
 
 **Every LaTeX command inside a `dds` block needs TWO backslashes.** The block is JSON, and
-JSON reads a backslash as an escape character: `"\begin"` is invalid, `"\\begin"` is
-correct. `\n` is the line break. **The failure is silent** — no warning, no marker in the
-PDF, the setting simply does not take effect. Before writing a `dds` block with LaTeX in it,
-run the line through `JSON.parse` once.
+JSON reads a backslash as an escape character: `"\\begin"` is correct, `"\n"` is a line
+break. A single backslash goes wrong in one of two ways (measured 21.12.2026). Before most
+letters (`"\documentclass"`, `"\centering"`) the block is no valid JSON and is ignored as a
+whole (warning 92810). Before b, f, n, r or t (`"\begin"`, `"\newpage"`, `"\textit"`) it is
+still valid JSON, but backslash and letter turn into a control character: `\newpage` would
+print "ewpage" (warning 92830, the app leaves that value out). The PDF shows nothing of
+either; only the result banner of the app names the note and the line. Before writing a `dds`
+block with LaTeX in it, run it through `JSON.parse` once, and look for a single backslash in
+front of those five letters.
 
 **Before reaching for level 3, read the preamble.** Never decide from memory which packages
 are loaded — open `00 Document Setup.md` in the user's own vault and look. Loading a package
