@@ -238,6 +238,11 @@ How to fix it with the user:
   `bibliographyBodyCmd` is `\printbibliography` without `[heading=none]` (compared 22.12.2026).
   Write those values to keep the PDF as it is. Where you do not know the value, take the one from
   the tables and say that this place in the PDF can change.
+- **The page shows the saved values, unless the user loaded or typed new ones.** Since
+  23.12.2026, a block pasted into "Load into settings" only fills the fields. The message says
+  "They are not saved yet. Click Save all to keep them, or Undo all to go back." Until the user
+  clicks **Save all**, a conversion takes the saved values. Either way the vault's own block
+  decides over the page.
 - **No block at all: the user's own Copy all keeps the PDF exactly as it is**, because only the
   browser knows its values. If they would rather you write it, write all 22 fields, as the first
   thing in the first note the message names (below its properties). With the app's defaults (the
