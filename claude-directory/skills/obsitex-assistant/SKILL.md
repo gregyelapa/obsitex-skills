@@ -121,8 +121,9 @@ that block. Below, "the file" means whichever of the two holds the facts.
   running.** Obsidian's link updates are not needed here: the file name stays the same, and
   both Obsitex and Obsidian find a link that names the note only (`[[X]]`) by that name
   (measured for Obsitex 21.10.2026). In the same step, update every link that spells out the
-  old path. If Obsidian is running, read the folder's Flexplorer order right after the move and
-  put the entry back at its old place (see "Entering a new note in the Flexplorer order").
+  old path. If Obsidian is running, note the entry's place in the Flexplorer order **before** the
+  move and put it back **after Flexplorer has written its own change** (see "Entering a new
+  note in the Flexplorer order", "Wait for Flexplorer first").
 - **Two layouts of a professional thesis exist, and both are right.** Since v1.47.0 the
   manuscript has three area folders, `Front Matter/`, `Main Matter/` and `Back Matter/`, each
   with its switch file first (`Switch to Front Matter`, `Switch to Main Matter`). Older vaults
@@ -170,11 +171,27 @@ procedure, and both branches were measured on 28.08.2026:
 
 | Obsidian | What happens by itself | What you do |
 |---|---|---|
-| **running** | Flexplorer appends the new file to `customOrder` **within a second**, at the **end** of its folder. It does this even when the folder is collapsed and never opened. | Nothing, **if the end is where the file belongs**. Say that it landed at the end. Otherwise write the position yourself; the sidebar follows on its own (below). |
+| **running** | Flexplorer appends the new file to `customOrder` **within a second**, at the **end** of its folder. It does this even when the folder is collapsed and never opened. | Nothing, **if the end is where the file belongs**. Say that it landed at the end. Otherwise wait for that entry, then write the position yourself (below); the sidebar follows on its own. |
 | **closed** | **nothing at all** | Write the entry yourself, at the position the user asked for. It survives the next start unchanged, at that position. |
 
 The deletion is symmetrical: with Obsidian running, removing a `.md` file removes its entries
 within a second too.
+
+**Wait for Flexplorer first (Obsidian running).** Flexplorer saves its whole list from memory.
+An entry written before it has handled the new file can be overwritten (read in the code of
+4.0.5, 24.12.2026). It knows no "file became folder": `X.md` leaves the list, the folder `X`
+goes to the end. So, for a new note as for a move:
+
+1. Before the change, read `customOrder` and note the place (the names before and after it).
+2. Create or move the file.
+3. Read `data.json` again until the new name is in the list and, after a move, the old name is
+   gone. Usually about a second. After ten seconds without a change, go on.
+4. Move the entry to its place: one entry per name, no other name changed. In a new folder, the
+   folder note comes first.
+5. Read the file once more after two seconds. If the entry is not at its place, repeat step 4
+   once; if it still does not hold, tell the user.
+
+With Obsidian closed, skip the waiting and write the entry at once.
 
 - **No entry for that folder, or no `"sortOrder": "custom"`?** Then the folder is not
   custom-sorted and the file name decides. Leave the file alone and say so — do not impose a
