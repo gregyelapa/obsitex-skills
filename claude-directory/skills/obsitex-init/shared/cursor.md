@@ -40,9 +40,22 @@ JavaScript inside Obsidian and prints the result. Everything below goes through 
    all.** The first command starts Obsidian, and a freshly started Obsidian puts the cursor at
    the start of the file (line 0, character 0), so the answer is worthless and the user gets
    a window they did not ask for. Fall back to the marker or to asking.
-2. **Is the command line there?** If `obsidian` is not a known command, it is switched off.
-   It is off by default: Settings, General, Command line interface, then follow the prompt to
-   register it. Tell the user once, then fall back to asking.
+2. **Is the command line on?** It is off by default. Two signs that it is off: `obsidian` is
+   not a known command, or it answers `Command line interface is not enabled` (it was set up
+   once and switched off later; read in the code of Obsidian 1.16.2, 24.12.2026). Then **change
+   nothing yet and tell the user three things**, in their language: that you cannot read the
+   cursor and why, how to switch it on, and the way without it. For a new element:
+
+   > I cannot read your cursor, because Obsidian's command line is switched off. Two ways:
+   > 1. Switch it on in Obsidian: Settings → General → Advanced → "Command line interface", and
+   >    follow the prompt to register it. Then send me your request again.
+   > 2. Or type `<<<` on a line of its own at the spot and tell me when it is there.
+
+   For an existing element, a passage or a part, way 2 says where the marker goes instead
+   (`obsitex-conventions.md`, "the marker"). If Obsidian runs in another language, say that the
+   names there are translated. Say it once per conversation, never switch the setting on
+   yourself, and do not guess the spot. If the user has already named the spot in words, or a
+   marker is there, you do not need the cursor: just do it.
 3. **`Error: Command "eval" not found`** right after Obsidian started means it is not ready
    yet (measured: the same command worked a few seconds later). Wait briefly and try again
    once. Then a cursor at line 0, character 0 is likely, see below.
@@ -184,6 +197,35 @@ re-read the file to be sure.
 **`cursor moved`** means the user clicked elsewhere between your two calls (measured: the
 check fires). Do not insert at the new place on your own. Go back to step 1 and name the new
 spot.
+
+### After a new note: open it
+
+**When:** the request pointed with the cursor in Obsidian, and you created a note for it (a new
+heading, `headings.md`). Do it as the **last** step, after the file order is right. It needs no
+question.
+
+**Why:** when a note becomes a folder, its file moves on disk. Obsidian takes the open note for
+deleted and goes one page back in that tab, so the user suddenly looks at some other note
+(measured 24.12.2026, Obsidian 1.16.2). A tab without a page to go back to closes. Nothing is
+damaged, but the user cannot tell why it happened.
+
+`<new note>` and `<old path>` are paths from the vault root: the note you created, and the open
+note as it was called **before** the move (the `file` from step 1).
+
+```
+obsidian vault=<vault name> eval code="(async () => { const p = app.vault.adapter.basePath.split(String.fromCharCode(92)).join('/').toLowerCase(); if (p !== '<vault path>') throw 'wrong vault: ' + p; const f = app.vault.getFileByPath('<new note>'); if (!f) throw 'not there yet'; const tabs = app.workspace.getLeavesOfType('markdown'); const was = (l) => ((l.history && l.history.forwardHistory) || []).some((h) => h.state && h.state.state && h.state.state.file === '<old path>'); const leaf = tabs.find((l) => l.view.file === f) || tabs.find(was) || app.workspace.getLeaf('tab'); await leaf.openFile(f); app.workspace.setActiveLeaf(leaf, {focus: false}); const ed = leaf.view.editor; if (ed) { const n = ed.lineCount(); let i = 0; while (i < n && !ed.getLine(i).startsWith('#')) i++; ed.setCursor({line: Math.min(i + 2, n - 1), ch: 0}); } return 'open: ' + leaf.view.file.path; })()"
+```
+
+It answers `open: <new note>`. It takes the tab that jumped away, otherwise a new tab, and never
+replaces a page in another tab. The cursor lands below the heading (measured with a tab that
+jumped, one that closed, and a second run).
+
+- **`not there yet`:** Obsidian has not seen the new file. Wait two seconds, try once more, then
+  leave it.
+- **It fails, or there is no command line?** Skip it. Never ask the user to switch the command
+  line on for this. Say in the answer that Obsidian may show another note now, and where the new
+  one is.
+- **No cursor in the request** (a marker, a heading named in words)? Open nothing.
 
 ### What happens after inserting
 

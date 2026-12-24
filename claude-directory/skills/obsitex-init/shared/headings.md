@@ -178,6 +178,8 @@ Problem Statement.md             Problem Statement/
   moves into a note next to it, no folder is built. If the note is a folder note with other notes
   in its folder, ask first: those notes would still belong to the old heading.
 - In the answer, say that the text after the spot is now in the new note, and name both notes.
+- **If the user pointed with the cursor in Obsidian, open the new note at the end**
+  (`cursor.md`, "After a new note: open it"). Otherwise their tab jumps to some other note.
 
 A single note with `##` blocks is no mistake. Older projects have many (they were set up with
 fewer levels of files), and the user may write them. Such a note stays as it is until a new

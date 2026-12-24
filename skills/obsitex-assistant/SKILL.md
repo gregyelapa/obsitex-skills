@@ -117,8 +117,9 @@ that block. Below, "the file" means whichever of the two holds the facts.
 - **One exception: a single file becomes a folder for a new heading.** When a new heading
   needs `X.md` to become `X/X.md` (`shared/headings.md`, "Where a new heading goes"), that move
   is part of the request. Move the file on disk yourself. **Do not use the Obsidian command
-  line for it, and do not stop because the command line is off or because Obsidian is
-  running.** Obsidian's link updates are not needed here: the file name stays the same, and
+  line for the move, and do not stop because the command line is off or because Obsidian is
+  running.** (Opening the new note afterwards is a different thing: `shared/cursor.md`, "After a
+  new note: open it".) Obsidian's link updates are not needed here: the file name stays the same, and
   both Obsitex and Obsidian find a link that names the note only (`[[X]]`) by that name
   (measured for Obsitex 21.10.2026). In the same step, update every link that spells out the
   old path. If Obsidian is running, note the entry's place in the Flexplorer order **before** the
