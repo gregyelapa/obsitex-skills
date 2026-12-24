@@ -129,6 +129,7 @@ fails with another path, stop, say so, and fall back to asking.
 | the cursor on an image's or an embedded PDF's line, or on the line right below it, and the request is about an existing image or embedded PDF | that element (the cards ask for the line below since 25.10.2026, because Obsidian shows no cursor beside an embed) | edit that element |
 | `table`, and the request wants something **inserted** | the cursor stands inside a table, where nothing new can go | ask, and name the table |
 | no `selection`, and the request names marked text | the user did not mark anything, or clicked after marking | ask them to mark it again, then repeat step 1 |
+| a spot in a note's text, and the request wants a **new heading** there | the place of the heading, not of a `##` line | do not insert with step 3. The heading becomes a note of its own and the text after the cursor moves into it: `headings.md`, "A heading in the middle of a note's text" |
 | a file outside the manuscript (notes, templates) | probably not where the text belongs | ask |
 | `no markdown tab` | the last tab is a canvas, a PDF or empty | ask |
 
@@ -148,7 +149,8 @@ describes for heredocs. Instead:
    manuscript (that happened on 02.10.2026). Delete the file after the insert. Write it
    exactly as it must appear: the command inserts the file's content character for character.
    **A table needs an empty line between itself and the text around it** (measured; for any
-   other block element, its topic file says what it needs, and a heading needs none).
+   other block element, its topic file says what it needs. A heading needs none, in the cases where
+   `headings.md` keeps it inside the note).
    Decide from step 1, not from the file you remember: the text goes
    in **at the cursor**, so the line the cursor sits on is where the first line of your text
    lands, and the line above it stays where it is. Cursor on an empty line under a paragraph?

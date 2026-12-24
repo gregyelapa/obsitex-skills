@@ -443,5 +443,7 @@ second `aufbau.png`) rather than relying on the link being rewritten.
 - Order: Flexplorer plugin data if present, otherwise **alphabetical**. Two set-ups:
   variant A = Flexplorer carries the order, file names without numbers (except
   `00 Document Setup.md`); variant B = no plugin, numbers in steps of ten carry the order
-- One `00 Document Setup.md` per project holds the `dds` + `latex-preamble` blocks
+- One `00 Document Setup.md` per project holds the `dds` + `latex-preamble` blocks. Obsitex finds
+  the **blocks**, not the file name: under another name the file works just the same (measured
+  24.12.2026). Never warn that Obsitex will not find it
 - Never add preamble packages silently — edit `00 Document Setup.md` visibly, with a `%` comment

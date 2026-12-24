@@ -100,7 +100,9 @@ write them anywhere. You write a new heading as `##` only in the cases this sect
 with a sentence to count the levels and ask. It no longer limits anything: ignore it (the
 assistant skill, "The project `AGENTS.md`").
 
-**First find the place, then the form.** The new heading has one place in the document: on
+**First find the place, then the form.** If the user names the exact spot ("here", at the cursor,
+a marker on a line of its own), that spot is the place: see "A heading in the middle of a note's
+text" below. Otherwise the new heading has one place in the document: on
 the same level as heading X, it comes after X and all of X's subheadings; one level below X,
 it comes after X's last subheading. Then:
 
@@ -146,6 +148,36 @@ the note lay, inside `Main Matter`.
 - **Wikilinks survive the move** when they name the note only (`[[80 Conclusion]]`), because
   the file name stays the same. A link that spells the folder path out must be updated
   (`links.md`).
+
+**A heading in the middle of a note's text** (the user points at a spot and wants a subheading
+there, text follows it, but no `##`). It still gets a note of its own, **and the text after the
+spot moves into it**. Do not write `##` because text follows, and do not ask first:
+
+```
+Problem Statement.md             Problem Statement/
+    # Problem Statement              Problem Statement.md   # Problem Statement + the text before the spot
+    text before the spot      →      Research Gap.md        # Research Gap + the text after the spot
+    ← "a subheading here"
+    text after the spot
+```
+
+- The PDF is the same as with `##` at that spot (measured 24.12.2026: only the internal labels
+  differ). The new note stands **directly after the folder note**, before other notes that are
+  already in the folder.
+- **Move the text word for word**, to the end of the note, with its tables, images and `dds`
+  blocks. Nothing may be lost or stand twice: compare both notes with the old one.
+- **A footnote definition goes with its reference**, even though it stands at the end of the old
+  note. Left behind, the PDF prints `[^name]` as text (measured the same day).
+- **Links to something that moved** (`[[Problem Statement#Caption]]`, `[[Problem Statement#^id]]`)
+  now name the new note. Search the vault and update them.
+- A spot inside a paragraph: never cut the paragraph. The heading goes after it; say so.
+- **A `##` follows further down in the note?** Then the second row of the table holds: the
+  heading stays inside the note, and nothing moves.
+- **No text after the spot?** An ordinary new note, nothing moves.
+- **The user wants the heading on the same level** as the note's own `#`: the text after the spot
+  moves into a note next to it, no folder is built. If the note is a folder note with other notes
+  in its folder, ask first: those notes would still belong to the old heading.
+- In the answer, say that the text after the spot is now in the new note, and name both notes.
 
 A single note with `##` blocks is no mistake. Older projects have many (they were set up with
 fewer levels of files), and the user may write them. Such a note stays as it is until a new
