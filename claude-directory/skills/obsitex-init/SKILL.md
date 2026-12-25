@@ -2344,8 +2344,7 @@ install itself: "Switching the add-ons on" below.
 ## Seed the Flexplorer order
 
 Without this file a freshly scaffolded vault displays **in reverse**. Flexplorer defaults
-to `newItemPlacement: top` and gives every folder it meets a `custom` sort order with an
-empty list, so it prepends each file it discovers — the first file ends up last. The user
+to `newItemPlacement: top` and sorts every folder by its own list, which starts empty, so it prepends each file it discovers — the first file ends up last. The user
 would have to fix the sorting in every folder by hand. So write one small seed file:
 
 `{projectFolder}/.obsidian/plugins/flexplorer/data.json`
@@ -2354,7 +2353,7 @@ would have to fix the sorting in every folder by hand. So write one small seed f
 always wins.
 
 Write only two things: one entry per folder that has something to order, and the placement
-switch. Everything else (per-file entries, `pinnedFiles`, `showHidden`, …) is filled in by
+switch. Everything else (per-file entries, `showHidden`, `hidePatterns`, …) is filled in by
 the plugin's own defaults on first load, so leaving it out is both correct and safer.
 
 ```json

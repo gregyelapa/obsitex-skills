@@ -1,4 +1,4 @@
-# Bundled plugin: Flexplorer 4.0.5
+# Bundled plugin: Flexplorer 5.3.0
 
 Snapshot of the Obsidian community plugin **Flexplorer** by [kh4f](https://github.com/kh4f)
 (MIT license, see `LICENSE`), bundled so the scaffold can pre-install it into the target
@@ -10,16 +10,25 @@ does not match the alphabetical document order of the scaffold. Flexplorer shows
 order and lets users reorder files per drag & drop — the ordering mechanism the Obsitex
 app recommends.
 
-- Source: https://github.com/kh4f/flexplorer/releases/tag/4.0.5 (2026-06-24)
-- SHA256 (verified at download, 2026-07-20):
-  - `main.js` — `63f9637f90a7706f14bb53d1e19bd6d55be0d34c7c2c00890f4bb9c4899e472d`
-  - `manifest.json` — `4a87d8f905dd8380d0e383e75f204b4b6784629e03b2b935f49323086deba412`
-  - `styles.css` — `57d4c010c5727f342ff7ee1b84839d158b3cc99078b1451c24cfbfc6adfb20dc`
+- Source: https://github.com/kh4f/flexplorer/releases/tag/5.3.0 (2026-12-25)
+- SHA256 (verified at download against the digests of the release, 2026-12-25):
+  - `main.js` — `2d3f579581e68aa25ca9a9da9965e7ebf0ff519ee0e02e45529710dd5d5be869`
+  - `manifest.json` — `a4f263f6c787bed855aa7a5daaeb0a25d188a688312331a2f05fe644e53f9f47`
+  - `styles.css` — `ce71a7119d6092d967ae91f079d3bf4d19b66ec9b382c1515fdd7cd92f321f9e`
+
+## Why 5.3.0
+
+Until 1.99.17 this folder held 4.0.5. Obsidian 1.16 rebuilt its file explorer, and below 5.1.1
+Flexplorer no longer finds it: the sidebar stays alphabetical. Measured on 25.12.2026 on Windows
+with the vaults of `tools/vault-builder`: 5.3.0 shows the seeded order in Obsidian 1.16.2 and
+1.14.4, 4.0.5 does not in 1.16.2; a vault begun with 4.0.5 keeps its order after the change.
+5.3.0 needs Obsidian 1.13 (`minAppVersion`). Obsidian does not enforce that for a plugin already
+in the vault: it loads it anyway (measured with a raised `minAppVersion`).
 
 ## Why the scaffold also writes a seed `data.json`
 
-Flexplorer ships with `newItemPlacement: "top"` and assigns every folder it first meets a
-`custom` sort order with an empty list. On its first sync it therefore *prepends* each file
+Flexplorer ships with `newItemPlacement: "top"` and sorts every folder by its own list, which
+starts empty. On its first sync it therefore *prepends* each file
 it discovers, so a freshly scaffolded vault shows up **completely reversed** — and because
 Flexplorer sorts per folder, the user would have to correct every folder by hand. The skill
 therefore seeds the order (see `SKILL.md`, "Seed the Flexplorer order"); the plugin owns the

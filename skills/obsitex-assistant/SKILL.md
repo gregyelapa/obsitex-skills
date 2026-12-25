@@ -180,7 +180,7 @@ within a second too.
 
 **Wait for Flexplorer first (Obsidian running).** Flexplorer saves its whole list from memory.
 An entry written before it has handled the new file can be overwritten (read in the code of
-4.0.5, 24.12.2026). It knows no "file became folder": `X.md` leaves the list, the folder `X`
+4.0.5, 24.12.2026, and of 5.3.0, 25.12.2026). It knows no "file became folder": `X.md` leaves the list, the folder `X`
 goes to the end. So, for a new note as for a move:
 
 1. Before the change, read `customOrder` and note the place (the names before and after it).
@@ -209,11 +209,11 @@ With Obsidian closed, skip the waiting and write the entry at once.
   any more; with Obsidian closed it is the normal outcome of writing a file and stopping there.
 - **A pinned file goes ahead of the whole `customOrder`** — in the document too, not only in
   the sidebar.
-- **Writing into a running Obsidian needs no restart.** Flexplorer 4.0.5, the version
-  `obsitex-init` installs, reloads `data.json` by itself as soon as it changes on disk, and the
+- **Writing into a running Obsidian needs no restart.** Flexplorer 5.3.0, the version
+  `obsitex-init` installs (4.0.5 until 1.99.17), reloads `data.json` by itself as soon as it changes on disk, and the
   sidebar shows the new order without a click. A drag & drop afterwards keeps our entry.
   Measured twice on 21.10.2026 (Windows, written straight to disk; Ubuntu, written through a
-  sync folder). So do not tell the user to restart Obsidian. Only if they report that the
+  sync folder), and with 5.3.0 on 25.12.2026 (Windows). So do not tell the user to restart Obsidian. Only if they report that the
   sidebar still shows the old order (an older Flexplorer may lack this), ask them to run
   "Reload app without saving" from the command palette.
 - **The whole sidebar is alphabetical, although `data.json` holds the right order?** Then look
