@@ -194,9 +194,15 @@ goes to the end. So, for a new note as for a move:
 
 With Obsidian closed, skip the waiting and write the entry at once.
 
-- **No entry for that folder, or no `"sortOrder": "custom"`?** Then the folder is not
-  custom-sorted and the file name decides. Leave the file alone and say so — do not impose a
-  custom order on a folder that has none.
+- **Is the folder sorted by its list?** Look at its `sortOrder`:
+  - `"custom"`: yes, enter the note.
+  - **No `sortOrder`, or `"default"`, but a `customOrder` list is there:** the vault's
+    `defaultSortOrder` (top level of `data.json`) decides. Missing or `"custom"` means yes, so
+    enter the note as usual. Flexplorer 5 writes every new folder like this (measured with
+    5.3.0, 25.12.2026). Do not add a `sortOrder` to it.
+  - Any other value, or no entry for the folder at all: the folder is not sorted by hand and the
+    file name decides. Leave the file alone and say so. Do not impose a custom order on it. A
+    folder you have just created is the exception: it gets its own entry, see above.
 - **A file missing from `customOrder` is not an error, and that is the danger.** It sorts to
   the **end of its folder** in the document, alphabetically among the other unlisted ones. No
   warning appears, in Obsitex or in Obsidian. With Obsidian running this state barely occurs
@@ -209,8 +215,13 @@ With Obsidian closed, skip the waiting and write the entry at once.
   Measured twice on 21.10.2026 (Windows, written straight to disk; Ubuntu, written through a
   sync folder). So do not tell the user to restart Obsidian. Only if they report that the
   sidebar still shows the old order (an older Flexplorer may lack this), ask them to run
-  "Reload app without saving" from the command palette. The conversion is unaffected either
-  way: Obsitex reads the stored `data.json`.
+  "Reload app without saving" from the command palette.
+- **The whole sidebar is alphabetical, although `data.json` holds the right order?** Then look
+  at `version` in `.obsidian/plugins/flexplorer/manifest.json`. Below 5.1.1 the plugin does not
+  find the file list of Obsidian 1.16 and later, and reloading does not help (measured
+  25.12.2026: 4.0.5 in Obsidian 1.16.2; after the update to 5.3.0 the order was right and
+  complete). Ask the user to update it: Settings → Community plugins → "Check for updates".
+  The conversion is unaffected either way: Obsitex reads the stored `data.json`.
 - **Do not invent a reason not to write.** A session once skipped the entry and explained that
   Flexplorer would otherwise overwrite it. The outcome was right by luck, the reason was made
   up, and the file silently went to the end (28.08.2026). If you are unsure what happens, read

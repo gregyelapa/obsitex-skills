@@ -52,8 +52,10 @@ JavaScript inside Obsidian and prints the result. Everything below goes through 
    > 2. Or type `<<<` on a line of its own at the spot and tell me when it is there.
 
    For an existing element, a passage or a part, way 2 says where the marker goes instead
-   (`obsitex-conventions.md`, "the marker"). If Obsidian runs in another language, say that the
-   names there are translated. Say it once per conversation, never switch the setting on
+   (`obsitex-conventions.md`, "the marker"). Give the names of the
+   settings in English, exactly as they stand here, in an answer in another language too, and add
+   that Obsidian shows them translated if it runs in another language. Never translate them
+   yourself (on 24.12.2026 a session made up German names that nobody had checked). Say it once per conversation, never switch the setting on
    yourself, and do not guess the spot. If the user has already named the spot in words, or a
    marker is there, you do not need the cursor: just do it.
 3. **`Error: Command "eval" not found`** right after Obsidian started means it is not ready
@@ -142,7 +144,7 @@ fails with another path, stop, say so, and fall back to asking.
 | the cursor on an image's or an embedded PDF's line, or on the line right below it, and the request is about an existing image or embedded PDF | that element (the cards ask for the line below since 25.10.2026, because Obsidian shows no cursor beside an embed) | edit that element |
 | `table`, and the request wants something **inserted** | the cursor stands inside a table, where nothing new can go | ask, and name the table |
 | no `selection`, and the request names marked text | the user did not mark anything, or clicked after marking | ask them to mark it again, then repeat step 1 |
-| a spot in a note's text, and the request wants a **new heading** there | the place of the heading, not of a `##` line | do not insert with step 3. The heading becomes a note of its own and the text after the cursor moves into it: `headings.md`, "A heading in the middle of a note's text" |
+| a spot in a note's text, and the request wants a **new heading** there | the place of the heading, not of a `##` line | do not insert with step 3. The heading becomes a note of its own and the text after the cursor moves into it; a "subchapter" goes **below** the heading the cursor stands under, not next to it: `headings.md`, "A heading in the middle of a note's text" |
 | a file outside the manuscript (notes, templates) | probably not where the text belongs | ask |
 | `no markdown tab` | the last tab is a canvas, a PDF or empty | ask |
 

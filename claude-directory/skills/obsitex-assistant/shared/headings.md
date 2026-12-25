@@ -106,6 +106,35 @@ text" below. Otherwise the new heading has one place in the document: on
 the same level as heading X, it comes after X and all of X's subheadings; one level below X,
 it comes after X's last subheading. Then:
 
+**"A subheading here" means one level below the heading the spot belongs to:** the nearest `#`
+line above the spot in the same note. The same goes for "subchapter", "subsection", in German
+"Unterkapitel", "Unterabschnitt", "Unterüberschrift". The word names a step down from **that**
+heading, not a fixed level of the document. So with the spot in `Introduction/Motivation.md`, a
+"subchapter" goes under Motivation (`Motivation.md` becomes a folder), **not** next to it as one
+more section of Introduction. That holds when the spot is at the very end of the note, too. Do
+not ask, and name the heading it now sits under in your answer. Only when the user names another
+heading ("a subchapter of Introduction") does that one count. (On 24.12.2026 a session put it
+next to the note and the user had to ask again.)
+
+**"A new section here" ("Abschnitt", without "Unter" or "sub") means the same level** as the
+heading the spot belongs to, directly after it. With the spot in `Introduction/Motivation.md` it
+is a note next to `Motivation.md`, no folder is built, and the text after the spot moves into it
+(below, "on the same level"). Do not ask, and name the level in your answer. Two cases differ:
+
+- **The spot is in the note of a chapter** (`Introduction/Introduction.md`). The same level would be
+  a new chapter, and a section is not one. So it goes one level below, as with "subchapter".
+- **The note is a folder note below the chapter level, with other notes in its folder.** Ask
+  first, as below: those notes would still belong to the old heading.
+
+**"A new chapter here" ("Kapitel") goes after the whole chapter the spot lies in.** A chapter is
+the top level of the document and cannot stand inside another one. So with the spot anywhere in
+`Introduction/`, the new chapter is a note of its own next to the folder `Introduction`, after it
+and before the next chapter. **No text moves**, the text after the spot stays where it is. Do not
+ask. In the answer, say where the chapter stands, why not at the spot itself, and that the text at
+the spot is unchanged. (Both decided by the maintainer on 24.12.2026: the same request had gone two
+ways in two sessions.) A level the user names ("on the same level as
+Problem Statement") always wins over these words.
+
 | At that place … | The new heading becomes |
 |---|---|
 | no `##` block of the same note follows | **a note of its own**, starting with a single `#`, at that place: next to X's note (same level) or inside X's folder (one level below) |
@@ -116,6 +145,10 @@ becomes `X/X.md`: the same name, now the folder note, its `#` unchanged, so the 
 move. Then the new note goes in next to it. In a professional thesis the folder is built where
 the note lay, inside `Main Matter`.
 
+- **Write the heading and no text of your own.** With nothing to move into it, the new note holds
+  its `#` line only. No placeholder either, even when other notes of the vault still carry one
+  ("Replace this paragraph with …"): it would be printed. (A session of 24.12.2026 added one
+  nobody had asked for.)
 - **Headings already inside a note stay there.** Never cut its `##` blocks out into notes of
   their own unless the user asks: it moves their text, and every link `[[Note#Heading]]` to
   them breaks (`links.md`). The folder note comes first in its folder, so a new note next to
@@ -173,11 +206,17 @@ Problem Statement.md             Problem Statement/
 - A spot inside a paragraph: never cut the paragraph. The heading goes after it; say so.
 - **A `##` follows further down in the note?** Then the second row of the table holds: the
   heading stays inside the note, and nothing moves.
-- **No text after the spot?** An ordinary new note, nothing moves.
+- **No text after the spot?** The note still becomes a folder and the new note goes inside, one
+  level below. Only no text moves.
 - **The user wants the heading on the same level** as the note's own `#`: the text after the spot
   moves into a note next to it, no folder is built. If the note is a folder note with other notes
   in its folder, ask first: those notes would still belong to the old heading.
 - In the answer, say that the text after the spot is now in the new note, and name both notes.
+- **Name a number (`1.2.1`) only down to the deepest numbered level** ("Depth" below: three digits
+  by default). A heading below that prints without a number and is not in the table of contents.
+  Say so when the new heading lands there, for example a `###` in a section of a chapter. (On
+  24.12.2026 a session promised `1.2.1.1`, the PDF had no number.) Leave the LaTeX command (`\section`) out:
+  which one it is depends on the settings, and two sessions named the wrong one.
 - **If the user pointed with the cursor in Obsidian, open the new note at the end**
   (`cursor.md`, "After a new note: open it"). Otherwise their tab jumps to some other note.
 
