@@ -17,6 +17,11 @@ way** after the `#`; that is the "Traps" section below and `tables.md` / `images
 | `[[Note]]` | the **first** heading of "Note" |
 | `[[Note#Heading\|my text]]` | as above, but shows "my text" |
 
+**In a table cell, a link with its own text needs a backslash before the bar:**
+`[[Note#Heading\|my text]]`. Without it the bar cuts the cell in two, in Obsidian as well
+(`tables.md`). In a sentence write the plain bar, `[[Note#Heading|my text]]`; the form with the
+backslash gives the same link there.
+
 Files are addressed by **file name** — exactly the one Obsidian suggests while typing `[[`.
 A number prefix may stay in (`[[01 Methods#Design]]`); it does not appear in the PDF.
 

@@ -26,9 +26,32 @@ Obsitex turns them into a LaTeX `tabular`.
 - Colons in the separator set the alignment per column:
   `:---` left · `:--:` centred · `---:` right.
 - Cells take normal inline formatting: `**bold**`, `*italic*`, `` `code` ``, citations,
-  wikilinks.
+  wikilinks. A link with its own text needs `\|` there, see the next section.
 - The column count comes from the header row. Missing cells are filled in empty; extra
   cells are dropped.
+
+## A vertical bar inside a cell: `\|`
+
+A bare `|` always starts the next cell, in Obsidian and in Obsitex. Inside a cell write `\|`.
+**The case that comes up most is a link with its own text:**
+
+```markdown
+| Topic | See                          | Year |
+|:------|:-----------------------------|-----:|
+| Split | [[Data Analysis\|the split]] | 2026 |
+```
+
+`[[Data Analysis|the split]]` without the backslash cuts the cell in two, and the last column of
+the row is lost, without a warning. So when a link moves from a sentence into a cell, add the
+backslash. A link without its own text (`[[Data Analysis]]`) needs nothing.
+
+What `\|` becomes in the PDF (since 28.12.2026; before that, the converter cut the row there):
+
+- **Text, links, the header row:** a plain bar. `a \| b` prints a | b.
+- **Raw LaTeX in backticks:** a plain bar too, so `{l\|l}` reaches LaTeX as `{l|l}`. For the norm
+  write `\Vert` there.
+- **A formula between `$`:** the norm. `$\|x\|$` prints ‖x‖, and Obsidian shows the same. For
+  the absolute value write `$\lvert x\rvert$`; `$|x|$` cuts the cell.
 
 ## Line breaks inside a cell
 
@@ -365,11 +388,14 @@ table: Overview of the research design
 That yields `\caption{…}` and `\label{tab:overview_of_the_research_design}`, so the table
 appears in the List of Tables. **A raw LaTeX block is no longer needed for a caption.**
 
-Four things worth knowing:
+Five things worth knowing:
 
 - **A blank line between table and caption is allowed but not required.** Without one the
   caption sits closer to the table in Obsidian's preview, which reads better. With one it is
   also valid Pandoc. Both produce the same LaTeX.
+- **Without that blank line, a `|` may stand in the caption only inside a link**, as in
+  `table: Split, see [[Data Analysis|the chapter]]` (since 28.12.2026). Any other bar, `\|` too,
+  makes the line a table row. With a blank line above it, the caption may hold any bar.
 - **Position binds, not the pattern.** A line starting with `: ` anywhere else stays ordinary
   text. Only a line directly after a table becomes a caption.
 - **The caption runs through inline rendering.** `**bold**`, `[[links]]` and `[@cite]` work
