@@ -115,7 +115,9 @@ Obsidian and tell you the file name.
   it needed a blank line above and below).
 - **Not inside** a sentence, a list item, a table cell, a callout, a quote or a footnote. A
   figure cannot stand there, so the PDF shows the link as text (see "When no image appears").
-- Supported: PNG, JPG/JPEG. GIF/BMP/WEBP are treated as PNG. **SVG and AVIF are not.**
+- Supported: PNG and JPG/JPEG, and since 28.12.2026 also GIF, BMP and WEBP: the app turns those
+  three into PNG when it exports. Embed them as they are, there is nothing to convert in the
+  vault. An animated GIF gives its first frame. **SVG and AVIF are not supported.**
 
 ## Caption and size
 
@@ -320,6 +322,17 @@ For the Markdown form `![Caption](…)`, "the link as text" means only the capti
 
 **One case gives no warning yet: an AVIF image** (`![[photo.avif]]`). Obsidian shows it, the
 PDF prints the link as text. Save it as PNG or JPG and embed that instead.
+
+### "Obsitex cannot read the image …" (since 28.12.2026)
+
+The full message: `Obsitex cannot read the image "attachments/photo.png". Please save it again as
+a PNG or JPG file, then convert again.` It comes when the user downloads the files or builds the
+PDF, not after the conversion, and that export stops. It has no number. The file in quotation
+marks has the ending of a picture, but its content is damaged or is no picture. A wrong ending
+alone is no problem: a WEBP named `.png` or `.jpg` works.
+
+Fix: replace the file in the vault with a sound PNG or JPG. With the same name the note stays as
+it is; with a new name or ending, change the embed as well.
 
 ## Traps
 
