@@ -467,5 +467,7 @@ there. Offer once to split it, as for any note with `##` blocks.
 - **Never write a file that starts with `##`.** It works, but the file can no longer be turned
   into a folder later without editing its text.
 - Warnings: `92700` a folder's folder note has no `#` of its own while the folder holds
-  headings → the folder level stays untitled · `92710` folder nesting plus `#` reach past
-  `\subparagraph` → clamped.
+  headings → the folder level stays untitled. If the message says the note "is left out of the
+  PDF (property skip)", the heading is fine: `skip` took out the title and left the rest of the
+  folder. Hide the whole folder in Flexplorer, or remove `skip` · `92710` folder nesting plus
+  `#` reach past `\subparagraph` → clamped.

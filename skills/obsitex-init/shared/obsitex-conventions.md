@@ -337,6 +337,16 @@ What must hold without looking anything up:
 - `skip: true` — file is excluded from the document. The old OneLatex key `latex-remark: true`
   was removed on 04.12.2026 and does nothing: a note that still carries it lands in the PDF.
   When you meet it, tell the user and offer to replace it with `skip: true`.
+  - **Always write `skip: true`,** without quotation marks. In Obsidian that is a property of the
+    type Checkbox, ticked. `skip: "true"` (Obsidian writes it when the property has the type Text),
+    `True` and `Skip: true` count as well since 29.12.2026 (N144). Before, such a note came into
+    the PDF without a warning; converting again leaves it out.
+  - **"The property skip is "yes", and Obsitex only knows true and false -> the note is in the
+    PDF"** (`90115`): the value is something else (`yes`, `1`, a list). Obsitex does not guess, the
+    note stays in. Write `skip: true` to leave it out, or delete the property to keep it.
+  - **It leaves out one note, not its folder.** In the folder note of a chapter only the title goes;
+    the other notes stay and move under the heading before (`92700`, see `headings.md`). For the
+    whole folder: hide it in Flexplorer, or give every note in it `skip: true`.
 - `latex-heading-offset: N` — shifts all heading levels of the file by N
 - `title: …` — **ignored by the converter** (deliberately NOT a link identifier, decision
   N23; does not create a heading either)
