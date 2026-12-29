@@ -388,8 +388,9 @@ Quotation forms, prenotes, locators and the `.bib` embed: `bibliography.md`.
 - `![[refs.bib]]` registers the file **and** prints the bibliography at that spot
 - **Never invent citation keys.** A key that is not in `refs.bib` prints as the key itself in
   brackets, `[knuth1984]`. Read the file or ask
-- **Before writing into a `.bib`: check who writes it.** Zotero rewrites the file, and an entry
-  you add disappears. `bibliography.md`, "Who writes the `.bib`"
+- **Before writing into a `.bib`: ask whether Zotero writes it, and wait for the answer.** Zotero
+  rewrites the file, and an entry you add disappears. No need to ask if the note that embeds it
+  already says who does. `bibliography.md`, "Who writes the `.bib`"
 - **Under `style=apa` a `.bib` title loses its capitals** (proper nouns, foreign-language
   titles) — writing or checking a `.bib` entry then means `bibliography.md`, "APA"
 

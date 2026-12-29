@@ -123,8 +123,9 @@ must be a space between the prenote and the `@`**.
 gives a DOI. Read the `.bib` the vault embeds and find the entry by author and year, by title or
 by DOI. Use its key. Not there: with a full reference or a DOI, add the entry first ("Adding
 sources" below, a DOI is looked up) and say so; with only author and year, ask for the full
-reference. **Never invent a key or an entry.** If Zotero writes the `.bib`, add nothing: see
-"Who writes the `.bib`" below.
+reference. **Never invent a key or an entry.** Adding an entry needs to know whether Zotero
+writes the `.bib`. If the vault does not say it, ask before you write anything, the citation
+included: see "Who writes the `.bib`" below.
 
 ## Who writes the `.bib`: three ways
 
@@ -134,15 +135,39 @@ reference. **Never invent a key or an entry.** If Zotero writes the `.bib`, add 
 | B. Zotero with Better BibTeX, *Keep updated* | Zotero, after every change there | you or the user, by key |
 | C. As B, plus the Obsidian plugin Zotero Integration | Zotero | mostly the user, from Zotero's citation window |
 
-**How you know.** The note that embeds the `.bib` says so in its `remark` block, with this line:
+**How you know.** The note that embeds the `.bib` says so in its `remark` block, with one of
+these two lines. The first means B or C, the second means A:
 
 ```
 refs.bib is written by Zotero (Better BibTeX, Keep updated). Do not edit it; add and correct sources in Zotero.
 ```
 
-No such line: before you first write into the `.bib`, ask once whether Zotero writes this file.
-The file cannot tell you, Better BibTeX writes no header. Yes: add the line to that `remark`
-block and follow B. No: add nothing and follow A.
+```
+refs.bib is not written by Zotero. New sources go straight into this file.
+```
+
+**Neither line there: ask first, and write nothing before the answer.** End your turn with the
+question whether Zotero writes this file. Until the answer comes, no entry, no citation, no other
+change. Reading, looking up a DOI and showing the entry you would add are fine. Did the user
+point at a spot (cursor, selection, marks)? Note the file and the sentence before you ask: the
+cursor may stand elsewhere when the answer comes.
+
+Naming Zotero in the report after writing is not asking. In four of five test runs the entry was
+written first (28.12.2026), for reasons that do not hold:
+
+- "The file looks hand-written." It cannot tell you. Better BibTeX writes no header, and an entry
+  added by hand after Zotero's last export looks just like that, until the next export deletes it.
+- "Nobody can answer in this session." Ask all the same and stop there. The answer comes as the
+  next message.
+- "The user told me to add it." They may not know that Zotero overwrites the file.
+
+Only the user's own words make the question unnecessary: "I don't use Zotero", "Zotero writes my
+refs.bib".
+
+**Then keep the answer.** Put the line that fits into that `remark` block (no such block: add one
+above the embed), and say so in one sentence. Yes: the first line, follow B. No: the second line,
+follow A. A short "No" is enough, and it answers this question only: carry out the request. With
+the line there, never ask again, in this chat or a later one.
 
 **Under B and C, never write an entry into the `.bib`.** With *Keep updated*, Zotero rewrites the
 whole file after every change, and an entry you added is gone without a message (measured
@@ -154,11 +179,11 @@ prints as `[key]`.
 - A wrong year, author or title: say to fix it in Zotero, in the entry itself. Not in the file.
 - The keys are Zotero's (`lecunDeepLearning2015`). Take them from the file, never shorten them.
 
-**Switching to Zotero later.** The user says they now use Zotero: add the line, and explain the
-export. In Zotero, right-click My Library, Export Library; as the format **Better BibLaTeX**, not
-the plain "BibLaTeX" further down the list; tick **Keep updated**; save over the `refs.bib` the
-vault embeds. Then check every key the text cites against the new file, and offer to replace
-old keys by the new ones.
+**Switching to Zotero later.** The user says they now use Zotero: put in the first line, in place
+of the second if that one is there, and explain the export. In Zotero, right-click My Library,
+Export Library; as the format **Better BibLaTeX**, not the plain "BibLaTeX" further down the list;
+tick **Keep updated**; save over the `refs.bib` the vault embeds. Then check every key the text
+cites against the new file, and offer to replace old keys by the new ones.
 
 **Under C, citations come from the plugin.** Its Citation Format must be "Pandoc" with "Include
 Brackets" on; without the brackets, Obsitex does not see a citation. What it writes (measured
@@ -182,10 +207,14 @@ maintained (last release August 2024).
 
 ## Adding sources
 
+**Before the first entry: who writes the `.bib`?** Read the `remark` block of the note that embeds
+it. "refs.bib is written by Zotero": write nothing and say so for each source. "refs.bib is not
+written by Zotero": go on. Neither line: ask, and write nothing in this turn ("How you know"
+above). The template's own words "your own export (e.g. from Zotero)" are neither.
+
 The card "Add sources to the bibliography" pastes one or more references, in any form: APA, a
 library entry, a BibTeX entry, a reading list, or only DOIs. It only stores them. **Cite nothing**; the
-card "Cite a source" does that. **First check who writes the `.bib`** (section above). Under
-Zotero, write nothing and say so for each source.
+card "Cite a source" does that.
 
 - Write each source as an entry into the `.bib` the vault embeds (`![[refs.bib]]`), with the
   type that fits (`@book`, `@article`, `@incollection`, `@online`, …).
