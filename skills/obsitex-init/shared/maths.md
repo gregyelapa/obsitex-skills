@@ -1,8 +1,8 @@
 # Maths
 
 Formulas: what reaches LaTeX, typed symbols inside a formula, `$` in prices, display formulas
-(`$$`, also over several lines, numbers), struck-out terms and chemistry (`\cancel`, `\ce`), and
-turning text into a formula.
+(`$$`, also over several lines), numbers and references, struck-out terms and chemistry
+(`\cancel`, `\ce`), and turning text or a picture into a formula.
 
 > The general rules are in `obsitex-conventions.md`. This file gives the details. The backtick
 > trap, which also bites formulas written in backticks, is in `text-formatting.md`.
@@ -66,16 +66,12 @@ $$
   item's line, with no blank line between**. With a blank line, the PDF ends the item there and
   sets the formula outside the list (the same as an indented paragraph, `lists.md`, N100; measured
   22.12.2026). It also works in a quote and in a callout (every line starts with `>`).
-- **A number:** `\tag{1}` at the end of the formula prints (1) at the right margin, in the PDF and
-  in Obsidian. Add `\label{eq:name}` behind it, and `` `\cref{eq:name}` `` in the text prints
-  "Equation (1)" (measured 22.12.2026). A `[[link]]` cannot point at a formula.
+- **A number, and a reference to it:** see "Numbering a formula" below. `$$` alone gives no number.
 - **An environment inside `$$` works:** `align`, `gather`, `equation`, `multline`, `flalign`,
   `alignat`, each also with `*`. The formula must be nothing but that one environment. **The PDF
   numbers the lines of `align`, `gather`, `equation` and the others without `*`; Obsidian shows no
   numbers.** With `*` there are none in the PDF either. Say so when you write one, and ask
   whether the user wants numbers. `aligned` and `split` give one block without a number in both.
-- `\tag{1}` and a numbered environment do not count together: the first `align` line is (1) as
-  well. Use one way of numbering per document.
 - In a table cell a `$$` formula comes out in display size inside the line. `\tag` and the
   environments above do not work there.
 
@@ -86,6 +82,41 @@ of the note as one formula, and the PDF prints the lines as plain text. The mess
 line of the opening `$$`. The fix is in the note: close the formula with `$$` at the end of its
 last line, or on a line of its own. Words after the closing `$$` on the same line keep it from
 closing (`$$ where x is …` does not close): put them on the next line.
+
+## Numbering a formula
+
+**When the user asks for a number, write one that counts by itself:** `equation` inside `$$`.
+Nobody has to say "that counts by itself". A number typed by hand is wrong as soon as a formula is
+added above it, and a thesis keeps growing.
+
+```
+$$
+\begin{equation}
+a = b + c \label{eq:name}
+\end{equation}
+$$
+```
+
+- **What the PDF shows** (measured 29.12.2026, all three templates): with chapters the number
+  begins with the chapter, (3.1), (3.2), then (4.1); without chapters (1), (2), (3).
+- **Refer to it** with `` `\cref{eq:name}` `` in the text, in single backticks. It prints "Equation
+  (3.1)", in a German document "Gleichung (3.1)", from another note as well. A `[[link]]` cannot
+  point at a formula. Write `\label` only for a formula the text refers to, each name once.
+- **Tell the user:** Obsidian shows the formula without its number, and the reference as code. Both
+  are right in the PDF.
+- **Several lines, one number:** `aligned` inside `equation`, the `\label` after `\end{aligned}`.
+  `align` numbers every line.
+
+**`\tag{1}` prints exactly what stands in it, in Obsidian and in the PDF, and never counts.** Use
+it only when
+
+- the document already numbers its formulas with `\tag{…}`. Look before you write the first number:
+  search the manuscript for `\tag{`. Then go on in the same way with the next free number, and say
+  in one sentence that you can change all of them to numbers that count by themselves. Do not
+  change them unasked.
+- the user wants one fixed sign or number, for example `\tag{*}`, or wants to see it in Obsidian.
+
+Never mix the two in one document: `\tag` does not move the counter, so the PDF can show (1) twice.
 
 ## Struck-out terms and chemistry (`\cancel`, `\ce`)
 
@@ -134,8 +165,12 @@ described in words ("the fourth root of x plus one"). Write it so it shows right
 - `±`, `×`, `°`, `²`, `³` typed as text come out right. Inside a formula Obsitex translates
   `±`, `×`, `²`, `³` itself, but not `°`: write `^{\circ}`.
 - The `$` rules above apply: no space after the opening `$` or before the closing one.
-- A formula on its own line gets **no number** like "(1)" unless you add `\tag{1}`, and only
-  `` `\cref{…}` `` can point at it ("Display formulas").
+- A formula on its own line gets **no number** unless the user asks for one ("Numbering a
+  formula").
+- **A formula from a picture** (a screenshot, a photo of handwriting) pasted into the chat: write
+  the formula, never embed the picture. Then say it in words, so the user can compare it with the
+  picture. If a sign could be read in two ways, name it (measured 29.12.2026, printed and
+  handwritten).
 
 Obsidian shows the formula set when the cursor is outside it, and the LaTeX while the cursor is
 in it. The backtick form `` H`\textsubscript{2}`O `` also comes out right in the PDF, but Obsidian
