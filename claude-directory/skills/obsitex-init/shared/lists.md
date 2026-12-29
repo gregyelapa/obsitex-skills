@@ -64,7 +64,7 @@ package.**
 ## Traps
 
 All measured, not inferred: the line and heading traps on 14.08.2026, the blank lines and
-numbers on 23.10.2026.
+numbers on 23.10.2026, the indentation on 29.12.2026.
 
 **One item = one line.** A continued line without a list marker *is* appended to the item —
 but with a `\\` in front of it, the same forced break as in a paragraph:
@@ -100,14 +100,21 @@ A paragraph between them.
 - A list goes on only with the same kind of marker: `- a ⏎⏎ * b` and `1. a ⏎⏎ 1) b` are two
   lists, `1. a ⏎⏎ - b` too. A sub-item after a blank line (indented) stays a sub-item.
 
-**Two cases still differ (N100).** A paragraph indented under an item (`    text` after a blank
+**Some cases still differ (N100).** A paragraph indented under an item (`    text` after a blank
 line) belongs to that item in Obsidian but prints as an ordinary paragraph between the items;
 the numbers after it still run on. And a sub-list that starts at a number other than 1 right
 under an item line (`1. a ⏎    3. b`) is plain text in Obsidian but a sub-list in the PDF.
 Advise against both: put the paragraph into the item's own line, start a sub-list at 1.
 
+Three more, all about signs and spaces: one space in front of a bullet (`- a ⏎  - b`), or two
+spaces under a numbered item (`1. a ⏎   - b`), is no sub-item in Obsidian but is one in the PDF.
+And a number between bullets of the same level (`- a ⏎ 1. b ⏎ - c`) prints as a bullet.
+
 **A `#` heading directly under a list item is swallowed by the list** and does not become a
 heading. This is the one place where a blank line before a heading is still required.
 
-**Indent sub-points consistently.** Mixed indentation (tabs on one line, spaces on the next)
-can confuse the nesting.
+**Write one tab per level.** Uneven indentation (four spaces on one line, two on the next) loses
+nothing any more (since 29.12.2026, N143): an item further in than the one above it is a
+sub-item, every other one goes back to the level it is still inside of, as in Obsidian. A PDF
+made before that date can lack list points without a warning, everything after the uneven line.
+Converting again brings them back.
