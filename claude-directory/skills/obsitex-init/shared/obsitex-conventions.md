@@ -82,6 +82,7 @@ Read the matching file **when the topic comes up** — not in advance. Each is s
 | A different font, the line spacing | `page-look.md` |
 | Constructs that silently go wrong, and what to write instead | `not-supported.md` |
 | A build error the user pasted from the app (a block starting `# Obsitex build error`): reading it, fixing it in the vault, what to say afterwards | `build-errors.md` |
+| The app says "The conversion stopped in …" | `build-errors.md`, last section |
 | "Here", "at my cursor": finding and writing at the cursor in a running Obsidian, or in VS Code with the extension Obsitex for VS Code | `cursor.md` |
 | Anything the plain syntax cannot express | see "Answering a formatting wish" below |
 | Which table, image or heading the user means, and how far a change reaches | see "Which element the user means" below |

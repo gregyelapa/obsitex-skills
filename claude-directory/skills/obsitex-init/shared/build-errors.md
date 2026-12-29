@@ -64,3 +64,22 @@ an unclosed `{` in backticks. In both cases the PDF builds.
 
 An error not in the table: read the message and the TeX context, find the spot in the note, and
 reason from what that Markdown turns into. Say that it is not a case you know, and keep step 5.
+
+## "The conversion stopped in …" is not a build error (since 29.12.2026)
+
+The app shows this one line when Obsitex itself crashes while it turns the notes into LaTeX:
+`The conversion stopped in Chapter/02 Methods.md.` There is no "Copy for AI" button and no block,
+and there is no LaTeX file. The user can only tell you the sentence.
+
+**The fault is in Obsitex, not in the vault.** Something in that note is a case the converter does
+not expect. Say so, and do not rewrite the note on a guess. Two things help:
+
+1. **To get a document now:** `skip: true` in the properties of that note, then convert again.
+   The rest converts. The text of the note is then missing from the PDF, and links to it print as
+   plain text. Ask before you add it, and remind the user to take it out again.
+2. **To get it repaired:** the user reports it with the name of the note and the log file (link
+   "Log file" at the bottom left of that window; "Support & Contact" is in the menu at the top of
+   the app). Say that the log file can hold text from the notes.
+
+`The conversion stopped.` without a note means the crash was not inside a single note. Then
+`skip: true` has nothing to aim at; only the report helps.
