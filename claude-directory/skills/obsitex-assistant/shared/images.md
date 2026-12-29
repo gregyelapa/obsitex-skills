@@ -315,7 +315,7 @@ the line, for example `Chapter 2.md (line 14)`. The PDF itself shows nothing to 
 | 92883 | the image inside a sentence, a list item, a table cell, a callout, a quote or a footnote | the link as text | move it to a line of its own |
 | 92884 | an SVG file | nothing, only a comment in the `.tex` | save it as PNG, embed the PNG |
 | 92885 | an image from a web address, `![](https://…)` | nothing, only a comment in the `.tex` | save the image into the vault, embed the file |
-| 92886 | a file that does not exist in the vault | nothing, only a comment in the `.tex` | check the name and the extension |
+| 92886 | a file that does not exist in the vault | nothing, only a comment in the `.tex` | check the name and the extension. A part after `#`, as in `![[photo.png#center]]`, is ignored (since 29.12.2026) |
 
 For the Markdown form `![Caption](…)`, "the link as text" means only the caption. An embedded
 **note** (`![[Other note]]`) is not an image: it prints as text and is not reported.

@@ -195,6 +195,45 @@ combinations, 0 errors; the layouts also through the converter with `dds` blocks
   page; the tilt starts with the first embedded page. Say this in advance — it looks like a
   half-applied setting otherwise.
 
+## What LaTeX does not take from a PDF
+
+`\includepdf` takes the page itself. Everything that lies **on top of** the page as an object of
+its own is missing in the finished document: filled-in form fields, a signature or a stamp added on
+the computer, comments, highlights, drawings, text typed on top. In Obsidian and in every PDF reader
+the author sees all of it. So a declaration that was filled in and signed on the computer arrives
+**empty and unsigned**. A signature on a scanned page is part of the page and stays.
+
+And a PDF that **asks for a password when it is opened** stops the whole build: no PDF at all. A PDF
+that opens without a password and is only protected against changes works.
+
+**The fix is the same for both:** the author opens the PDF, prints it to a new PDF (Windows:
+"Microsoft Print to PDF" as the printer, Mac: "Save as PDF" in the print window), puts the new file
+in the vault and embeds that one. Now everything is part of the page. Measured 28.12.2026.
+
+**Say it before embedding** when the user calls the PDF filled in, signed, annotated or protected.
+Do not wait for the warning.
+
+### The warnings of the app (since 29.12.2026)
+
+The app looks into every embedded PDF after the conversion. The result banner ("things worth a
+look") names the PDF, the note and the line:
+
+| Warning | What the user reads | What it means | Fix |
+|---|---|---|---|
+| 92887 | `The PDF "form.pdf" has filled-in form fields (page 2) -> missing in your document. …` Instead of the fields also: empty form fields, comments, highlights, added text, drawings, stamps or signatures, other additions | these things lie on top of the page, see above | print it to a new PDF, embed the new one. Does not matter to the author (an empty field, an old highlight)? Then nothing to do |
+| 92888 | `The PDF "form.pdf" asks for a password -> LaTeX cannot read it, and you get no PDF at all. …` | the build stops at this file | print it to a new PDF, embed the new one |
+| 92888 | `The PDF "form.pdf" is damaged or no real PDF -> …` | the file is cut off, empty, or for example a web page saved as `.pdf` | get the file again |
+| 92877 | `The PDF "form.pdf" is embedded with #page=3 -> your document gets 12 pages, not only this one. …` | see the next section | the `dds` pair with `pages={3}` |
+
+Only pages that reach the document count: with `pages={1,4}` nothing is said about page 2.
+
+### `#page=3` and `#height=400` after the file name
+
+`![[survey.pdf#page=3]]` tells Obsidian's viewer to **open** the PDF at page 3. The document still
+gets every page. To bring one page only, use the `dds` pair from "What it produces" with
+`pages={3}`. `#height=400` sets the height of the viewer and does nothing in the PDF. Until
+29.12.2026 Obsitex did not find a file with such an ending and reported 92886.
+
 ## Traps
 
 - **An embedded PDF brings its own page layout.** It is inserted as full pages, so margins,
@@ -208,5 +247,5 @@ combinations, 0 errors; the layouts also through the converter with `dds` blocks
   Obsitex — write the path from the vault root (`![[appendix/survey.pdf]]`). On export both are
   kept apart automatically so neither overwrites the other, but the *wrong one* may still be
   embedded.
-- **Never drop the extension.** Obsitex strips extensions when matching and may embed a PDF
-  where a picture was meant, or the reverse.
+- **Never drop the extension.** `![[survey]]` means a note in Obsidian and in Obsitex, never the
+  file `survey.pdf`: the PDF shows the link as text.
