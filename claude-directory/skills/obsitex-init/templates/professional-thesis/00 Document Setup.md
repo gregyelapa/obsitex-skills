@@ -29,7 +29,7 @@ chapters, with a front matter (roman page numbers) and a main matter (arabic).
 \usepackage[automark,headsepline]{scrlayer-scrpage} % running header and footer with chapter mark and rule
 \clearpairofpagestyles % reset header and footer to empty
 \ohead{\headmark} % outer header shows the current chapter title
-\ofoot{\pagemark} % outer footer shows the page number
+\ofoot*{\pagemark} % outer footer shows the page number; the star shows it on the first page of a chapter too
 \pagestyle{scrheadings} % activate the header and footer style
 % --- Optional heading tweaks (remove the leading % on a line to enable it) ---
 %\RedeclareSectionCommand[beforeskip=-1\baselineskip, afterskip=1\baselineskip]{chapter} % more compact chapter headings: removes most of the large blank space above each chapter title and tightens the gap below it
